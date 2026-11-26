@@ -174,7 +174,7 @@ describe("Trail and link integrity", () => {
     const sitemap = read("public/sitemap.xml");
     expect(sitemap).toMatch(/<loc>https:\/\/dyslexiaindefence\.com\/<\/loc>\s*<lastmod>2026-11-17<\/lastmod>/);
     expect(getPageDate("/")).toBeUndefined();
-    expect(getPageDate("/evidence")).toBe("2026-11-17");
+    expect(getPageDate("/evidence")).toBe("2026-11-21");
   });
 
   it("adds no em dash in the new header code", () => {

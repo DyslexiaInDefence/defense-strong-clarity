@@ -54,9 +54,11 @@ const PROMPT_C_PAGES = ["/support/support-beyond-us"];
 
 const NOV_16_PAGES = [...PROMPT_A_PAGES, ...PROMPT_B_PAGES, ...PROMPT_C_PAGES];
 
-// Prompt D (17 November 2026): Evidence went public with the "Why we are here" section, and Insights regained
-// its Key takeaways.
-const NOV_17_PAGES = ["/evidence", "/insights"];
+// Prompt D (17 November 2026): Insights regained its Key takeaways.
+const NOV_17_PAGES = ["/insights"];
+
+// The Evidence survey band and Privacy Notice changed on 21 November 2026.
+const NOV_21_PAGES = ["/evidence"];
 
 describe("Page date rules", () => {
   it("maps every page to its honest content date", () => {
@@ -68,18 +70,20 @@ describe("Page date rules", () => {
       if (NOV_14_PAGES.includes(path)) continue;
       if (NOV_16_PAGES.includes(path)) continue;
       if (NOV_17_PAGES.includes(path)) continue;
+      if (NOV_21_PAGES.includes(path)) continue;
       expect(date, path).toBe("2026-10-24");
     }
     for (const path of NOV_14_PAGES) expect(PAGE_DATES[path], path).toBe("2026-11-14");
     for (const path of NOV_16_PAGES) expect(PAGE_DATES[path], path).toBe("2026-11-16");
     for (const path of NOV_17_PAGES) expect(PAGE_DATES[path], path).toBe("2026-11-17");
+    for (const path of NOV_21_PAGES) expect(PAGE_DATES[path], path).toBe("2026-11-21");
     expect(PAGE_DATES["/governance"]).toBe("2026-08-08");
     expect(PAGE_DATES["/governance/founder"]).toBe("2026-08-08");
     expect(PAGE_DATES["/governance/sponsorship"]).toBe("2026-03-01");
     expect(PAGE_DATES["/governance/transparency"]).toBe("2026-03-01");
     expect(PAGE_DATES["/governance/code-of-conduct"]).toBe("2026-03-01");
     expect(PAGE_DATES["/governance/safeguarding"]).toBe("2026-11-02");
-    expect(PAGE_DATES["/governance/privacy"]).toBe("2026-11-02");
+    expect(PAGE_DATES["/governance/privacy"]).toBe("2026-11-21");
     expect(PAGE_DATES["/contact"]).toBe("2026-10-25");
     expect(formatPageDate("2026-10-24")).toBe("24 October 2026");
   });
@@ -119,8 +123,8 @@ describe("Page date rules", () => {
   });
 
   it("dates every page made public in step 4 and gives it WebPage and BreadcrumbList data only", () => {
-    for (const path of [...NOV_14_PAGES, ...PROMPT_A_PAGES, ...NOV_17_PAGES]) {
-      expect(getPageDate(path), path).toBe(NOV_17_PAGES.includes(path) ? "2026-11-17" : PROMPT_A_PAGES.includes(path) ? "2026-11-16" : "2026-11-14");
+    for (const path of [...NOV_14_PAGES, ...PROMPT_A_PAGES, ...NOV_17_PAGES, ...NOV_21_PAGES]) {
+      expect(getPageDate(path), path).toBe(NOV_21_PAGES.includes(path) ? "2026-11-21" : NOV_17_PAGES.includes(path) ? "2026-11-17" : PROMPT_A_PAGES.includes(path) ? "2026-11-16" : "2026-11-14");
       const head = pageHead(path);
       const types = ("scripts" in head ? head.scripts ?? [] : []).map(script => JSON.parse(script.children)["@type"]);
       expect(types, path).toEqual(["WebPage", "BreadcrumbList"]);

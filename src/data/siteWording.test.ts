@@ -155,3 +155,35 @@ describe("Site-wide banned wording", () => {
     }
   });
 });
+
+describe("November survey privacy and Evidence wording", () => {
+  const privacy = () => read("src/pages/governance/PrivacyNoticePage.tsx");
+
+  it("uses the supplied survey questions and secure database wording", () => {
+    expect(privacy()).toContain("We ask about your connection to Defence and your experience of dyslexia or other neurodivergent conditions. If you add Part 2 and choose to answer them, we also ask where you live, whether you have needed help and not got it, how you are getting by financially, whether your work uses your skills, and how you rate your mental wellbeing. Every one of these questions is optional and has a Prefer not to say answer. Information about conditions, diagnosis and mental wellbeing is health information.");
+    expect(privacy()).toContain("Responses are stored in a secure, access restricted database run by Supabase, held in Ireland. Supabase acts only on our instructions. We use Cloudflare Turnstile to stop automated spam. The survey page loads its fonts from Google Fonts, so Google receives your IP address when the page loads.");
+    expect(privacy()).toContain("<li>Supabase (database hosted in Ireland), used to store survey responses</li>");
+    expect(privacy()).toContain("<li>Google Fonts, used to display text on the survey page</li>");
+    expect(privacy()).toContain("It was last reviewed in November 2026.");
+  });
+
+  it("has no old survey storage wording in live source", () => {
+    const sourceFiles = files("src").filter(path => /\.(tsx?|json)$/.test(path) && !path.includes(".test.") && !path.startsWith("src/pages/_old/") && !path.endsWith("routeTree.gen.ts"));
+    for (const path of sourceFiles) {
+      expect(read(path), path).not.toContain("Responses are stored in a restricted Google account");
+      expect(read(path), path).not.toContain("Google (Google Sheets and Apps Script), used to store survey responses");
+    }
+  });
+
+  it("places the supplied Add your voice band between the hero and jump navigation", () => {
+    const page = read("src/pages/EvidencePage.tsx");
+    const band = page.indexOf('aria-labelledby="add-your-voice-heading"');
+    expect(band).toBeGreaterThan(page.indexOf("</header>"));
+    expect(band).toBeLessThan(page.indexOf("<JumpNavigation />"));
+    expect(page).toContain("Our survey is free, anonymous and open to anyone with a connection to Defence aged 16 or over. It takes about 3 minutes.");
+    expect(page).toContain('<a href="/your-voice.html"');
+    expect(page).toContain(">Take the survey</a>");
+    expect(page).toContain("responses so far</p>");
+    expect(page).not.toContain("setInterval");
+  });
+});

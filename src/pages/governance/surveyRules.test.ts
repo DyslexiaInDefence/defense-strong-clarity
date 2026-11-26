@@ -7,6 +7,13 @@ const start = html.indexOf("function validate() {");
 const end = html.indexOf("async function submitForm", start);
 if (start < 0 || end < 0) throw new Error("Survey validation function is missing");
 const validation = html.slice(start, end);
+const schemaText = html.match(/^const SCHEMA = (\{.*\});$/m)?.[1];
+if (!schemaText) throw new Error("Survey schema is missing");
+const schema = JSON.parse(schemaText) as {
+  version?: string;
+  privacyVersion?: string;
+  fields?: Array<{ id?: string; required?: boolean; step?: number; options?: string[]; optionsByPath?: Record<string, string[]> }>;
+};
 
 function validateConsent(ageConfirmed: boolean, healthConsent: boolean) {
   return runInNewContext(`${validation}\nvalidate();`, {
@@ -30,5 +37,30 @@ describe("Live survey consent requirements", () => {
 
   it("accepts both confirmations", () => {
     expect(validateConsent(true, true)).toEqual([]);
+  });
+});
+
+describe("Live survey SF5 and PN4 schema", () => {
+  it("uses form version SF5 and privacy notice PN4 throughout", () => {
+    expect(schema.version).toBe("SF5");
+    expect(schema.privacyVersion).toBe("PN4");
+    expect(html).toContain("Form version SF5, privacy notice version PN4.");
+    expect(html).toContain("surveyVersion: SCHEMA.version, privacyVersion: SCHEMA.privacyVersion");
+  });
+
+  it("uses the secure database endpoint and stays noindex and nofollow", () => {
+    expect(html).toContain('<meta name="robots" content="noindex, nofollow">');
+    expect(html).toContain('ENDPOINT: "https://gbozqvqcriniwfptngzr.supabase.co/functions/v1/submit-survey"');
+  });
+
+  it("keeps the new optional wellbeing and circumstances questions optional with Prefer not to say", () => {
+    for (const id of ["housing", "housingRisk", "finances", "workSkills", "unmetNeed", "wellbeing"]) {
+      const field = schema.fields?.find(item => item.id === id);
+      expect(field, id).toBeDefined();
+      expect(field?.step, id).toBe(2);
+      expect(field?.required, id).not.toBe(true);
+      const options = field?.options ?? Object.values(field?.optionsByPath ?? {}).flat();
+      expect(options, id).toContain("Prefer not to say");
+    }
   });
 });

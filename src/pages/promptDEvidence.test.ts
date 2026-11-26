@@ -28,12 +28,12 @@ describe("Evidence is public", () => {
     expect(PUBLIC_PAGES["/evidence"]?.title).toBe("The data behind the story: dyslexia evidence | Dyslexia in Defence");
   });
 
-  it("dates Evidence 17 November 2026 in pageDates, the sitemap and its WebPage data", () => {
-    expect(getPageDate("/evidence")).toBe("2026-11-17");
-    expect(sitemapLastmod("/evidence")).toBe("2026-11-17");
+  it("dates Evidence 21 November 2026 in pageDates, the sitemap and its WebPage data", () => {
+    expect(getPageDate("/evidence")).toBe("2026-11-21");
+    expect(sitemapLastmod("/evidence")).toBe("2026-11-21");
     const [webPage, trail] = scripts("/evidence");
     expect(webPage["@type"]).toBe("WebPage");
-    expect(webPage.dateModified).toBe("2026-11-17");
+    expect(webPage.dateModified).toBe("2026-11-21");
     expect(trail["@type"]).toBe("BreadcrumbList");
     expect(trail.itemListElement.map((item: { name: string }) => item.name)).toEqual(PAGE_BREADCRUMBS["/evidence"]?.map(crumb => crumb.name));
   });
@@ -75,8 +75,8 @@ describe("The homepage carries the Why we are here argument (Prompt E)", () => {
     expect(page).not.toContain("WhyWeAreHereSection");
     expect(page).not.toContain("LevelCard");
     expect(PUBLIC_PAGES["/evidence"]?.indexable).toBe(true);
-    expect(getPageDate("/evidence")).toBe("2026-11-17");
-    expect(sitemapLastmod("/evidence")).toBe("2026-11-17");
+    expect(getPageDate("/evidence")).toBe("2026-11-21");
+    expect(sitemapLastmod("/evidence")).toBe("2026-11-21");
   });
 
   it("sets the homepage sitemap date to 17 November 2026 and keeps the homepage out of pageDates", () => {

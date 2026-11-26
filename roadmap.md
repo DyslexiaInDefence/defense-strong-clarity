@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Apply the V14 survey, Privacy Notice, Evidence band, favicon set, dates and tests; verify the preview and do not publish.
 - [x] Homepage Prompt A: remove hero buttons, Still serving block and Pathways cards; new Get support and Get involved card texts; Insights Understanding dyslexia card; Serving now military support link; dates and tests, no publishing.
 
 - [x] Switch-over step 6: site-wide wording, link, email, download and image tests; llms.txt About Us and Insights descriptions; report findings, no publishing.

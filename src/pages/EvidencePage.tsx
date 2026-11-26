@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { ArrowDown } from "lucide-react";
 import { Link } from "@/lib/router-compat";
 import DoingWellSection from "@/components/evidence/DoingWellSection";
@@ -15,8 +16,30 @@ import { trailFor } from "@/data/pageBreadcrumbs";
 import "./support/start-here.css";
 
 
+const SURVEY_COUNT_URL = "https://gbozqvqcriniwfptngzr.supabase.co/functions/v1/submit-survey";
+
 const EvidencePage = () => {
   const motion = useEvidenceMotion();
+  const [responseTotal, setResponseTotal] = useState<number | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const loadResponseTotal = async () => {
+      try {
+        const response = await fetch(SURVEY_COUNT_URL, { signal: controller.signal });
+        if (!response.ok) return;
+        const data: unknown = await response.json();
+        if (typeof data !== "object" || data === null || !("total" in data)) return;
+        const total = (data as { total: unknown }).total;
+        if (typeof total === "number" && Number.isFinite(total)) setResponseTotal(total);
+      } catch {
+        // The counter stays hidden when the total cannot be loaded.
+      }
+    };
+    void loadResponseTotal();
+    return () => controller.abort();
+  }, []);
+
   return (
     <div className="evidence-page" onClickCapture={event => {
       const target = event.target;
@@ -50,6 +73,18 @@ const EvidencePage = () => {
           </div>
         </div>
       </header>
+      <section aria-labelledby="add-your-voice-heading" className="border-b border-border bg-card">
+        <div className="evidence-main">
+          <div className="container px-4 py-10 sm:px-6 md:py-12">
+            <div className="mx-auto max-w-[65ch] text-center">
+              <h2 id="add-your-voice-heading" className="text-3xl font-bold leading-tight text-foreground md:text-4xl">Add your voice</h2>
+              <p className="mt-4 text-xl leading-relaxed text-muted-foreground">Our survey is free, anonymous and open to anyone with a connection to Defence aged 16 or over. It takes about 3 minutes.</p>
+              {responseTotal !== null && <p role="status" aria-live="polite" aria-atomic="true" className="mt-4 text-lg font-semibold text-foreground"><span className="evidence-counter">{responseTotal}</span> responses so far</p>}
+              <a href="/your-voice.html" className="mt-6 inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90">Take the survey</a>
+            </div>
+          </div>
+        </div>
+      </section>
       <div className="evidence-content">
       <JumpNavigation />
       <div className="evidence-section-stack">

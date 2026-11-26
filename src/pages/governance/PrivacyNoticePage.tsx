@@ -81,7 +81,7 @@ const PrivacyNoticePage = () => (
         We do not ask for your name, email or any contact details, and we ask you not to include names, schools, units, dates or contact details in written answers.
       </p>
       <p className="text-muted-foreground mb-3">
-        We ask about your connection to Defence and your experience of dyslexia or other neurodivergent conditions. This is health information.
+        We ask about your connection to Defence and your experience of dyslexia or other neurodivergent conditions. If you add Part 2 and choose to answer them, we also ask where you live, whether you have needed help and not got it, how you are getting by financially, whether your work uses your skills, and how you rate your mental wellbeing. Every one of these questions is optional and has a Prefer not to say answer. Information about conditions, diagnosis and mental wellbeing is health information.
       </p>
       <p className="text-muted-foreground mb-3">
         The survey has two parts. Part 1 is saved when you submit it. Part 2 is optional and is saved against the same reference code.
@@ -96,7 +96,7 @@ const PrivacyNoticePage = () => (
         Only the directors see individual responses. We never sell or share individual responses. We publish only anonymous results, and never for a group smaller than 10 people.
       </p>
       <p className="text-muted-foreground mb-3">
-        Responses are stored in a restricted Google account owned by Dyslexia in Defence CIC. We use Cloudflare Turnstile to stop automated spam.
+        Responses are stored in a secure, access restricted database run by Supabase, held in Ireland. Supabase acts only on our instructions. We use Cloudflare Turnstile to stop automated spam. The survey page loads its fonts from Google Fonts, so Google receives your IP address when the page loads.
       </p>
       <p className="text-muted-foreground mb-3">
         We keep responses for up to 3 years, then delete them or keep only fully anonymous totals.
@@ -141,7 +141,8 @@ const PrivacyNoticePage = () => (
         <li>Our website and sign up form, built and hosted through Lovable</li>
         <li>Email and newsletter services, currently Brevo and Zoho Mail, both used to hold contact details and correspond with you</li>
         <li>Our community platform, Discord, for peer support conversations</li>
-        <li>Google (Google Sheets and Apps Script), used to store survey responses</li>
+        <li>Supabase (database hosted in Ireland), used to store survey responses</li>
+        <li>Google Fonts, used to display text on the survey page</li>
         <li>Cloudflare (Turnstile), used to protect the survey from automated spam</li>
         <li>Google Analytics, used to count visits to the website, only if you accept analytics cookies</li>
       </ul>
@@ -230,7 +231,7 @@ const PrivacyNoticePage = () => (
         We have carried out a Data Protection Impact Assessment (DPIA) covering our sign up form, our Discord community, how we verify military affiliation for targeted support, our anonymous survey, and our email correspondence with members. A DPIA is a structured way of thinking through the risks involved in how we use personal information, and what we are doing to reduce them.
       </p>
       <p className="text-muted-foreground">
-        We are a small, founder led organisation, and we are honest that some of our processes are still maturing as we grow. Carrying out this assessment helped us identify where we needed to be clearer with you, including in this notice, where we needed to bring our practice in line with our own stated policies, such as requiring sign ups to confirm they are 18 or over, and where we still have work to do, particularly around confirming the exact safeguards used by some of our third party service providers. This DPIA is reviewed at least once a year, and whenever we introduce a new way of collecting or using personal information. It was last reviewed in October 2026.
+        We are a small, founder led organisation, and we are honest that some of our processes are still maturing as we grow. Carrying out this assessment helped us identify where we needed to be clearer with you, including in this notice, where we needed to bring our practice in line with our own stated policies, such as requiring sign ups to confirm they are 18 or over, and where we still have work to do, particularly around confirming the exact safeguards used by some of our third party service providers. This DPIA is reviewed at least once a year, and whenever we introduce a new way of collecting or using personal information. It was last reviewed in November 2026.
       </p>
     </section>
 
