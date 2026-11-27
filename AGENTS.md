@@ -16,3 +16,5 @@
 - Map automatic page-trail steps whose own address is a redirect through `CRUMB_TARGETS` in Breadcrumbs, so no internal link depends on a redirect.
 - List only real, non-redirect pages in `public/sitemap.xml`, `public/llms.txt`, `src/data/pageDates.ts` and `src/lib/seo.ts`, pinned by test, so redirected addresses are never treated as pages.
 - Keep support organisations (logos, links, alt text, short text) and the Support beyond us section lists in `src/data/supportOrganisations.ts`, the single source for the homepage logo grid and the Support beyond us page carousels, so an organisation is updated in one place.
+
+- Set Cache-Control for worker-rendered pages in `src/lib/cacheHeaders.ts` via `src/server.ts`, and for static files in `public/_headers`, pinned by `src/test/cacheHeaders.test.ts`, so pages always revalidate and only hashed assets are immutable.

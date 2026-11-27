@@ -1,0 +1,38 @@
+# Cache rules for static files (Cloudflare Workers static assets).
+# Server-rendered pages get their Cache-Control from src/server.ts.
+
+# Hashed build output: names change whenever content changes.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Discovery files and the static survey page: always revalidate.
+/sitemap.xml
+  Cache-Control: no-cache
+/robots.txt
+  Cache-Control: no-cache
+/llms.txt
+  Cache-Control: no-cache
+/your-voice.html
+  Cache-Control: no-cache
+
+# Fixed-name public files: short cache so replacements show within an hour.
+/images/*
+  Cache-Control: public, max-age=3600, must-revalidate
+/lovable-uploads/*
+  Cache-Control: public, max-age=3600, must-revalidate
+/documents/*
+  Cache-Control: public, max-age=3600, must-revalidate
+/favicon.ico
+  Cache-Control: public, max-age=3600, must-revalidate
+/favicon.png
+  Cache-Control: public, max-age=3600, must-revalidate
+/favicon-512.png
+  Cache-Control: public, max-age=3600, must-revalidate
+/apple-touch-icon.png
+  Cache-Control: public, max-age=3600, must-revalidate
+/og-image.png
+  Cache-Control: public, max-age=3600, must-revalidate
+/og-image.webp
+  Cache-Control: public, max-age=3600, must-revalidate
+/placeholder.svg
+  Cache-Control: public, max-age=3600, must-revalidate
