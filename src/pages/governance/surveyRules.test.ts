@@ -12,7 +12,7 @@ if (!schemaText) throw new Error("Survey schema is missing");
 const schema = JSON.parse(schemaText) as {
   version?: string;
   privacyVersion?: string;
-  fields?: Array<{ id?: string; required?: boolean; step?: number; options?: string[]; optionsByPath?: Record<string, string[]> }>;
+  fields?: Array<{ id?: string; type?: string; label?: string; note?: string; when?: unknown; required?: boolean; step?: number; options?: string[]; optionsByPath?: Record<string, string[]> }>;
 };
 
 function validateConsent(ageConfirmed: boolean, healthConsent: boolean) {
@@ -40,12 +40,24 @@ describe("Live survey consent requirements", () => {
   });
 });
 
-describe("Live survey SF5 and PN4 schema", () => {
-  it("uses form version SF5 and privacy notice PN4 throughout", () => {
-    expect(schema.version).toBe("SF5");
-    expect(schema.privacyVersion).toBe("PN4");
-    expect(html).toContain("Form version SF5, privacy notice version PN4.");
+describe("Live survey SF6 and PN5 schema", () => {
+  it("uses form version SF6 and privacy notice PN5 throughout", () => {
+    expect(schema.version).toBe("SF6");
+    expect(schema.privacyVersion).toBe("PN5");
+    expect(html).toContain("Form version SF6, privacy notice version PN5.");
     expect(html).toContain("surveyVersion: SCHEMA.version, privacyVersion: SCHEMA.privacyVersion");
+  });
+
+  it("asks about wellbeing, money and housing only for people aged 18 or over, and signposts 16 and 17 year olds", () => {
+    const adultBands = ["18 to 24", "25 to 34", "35 to 44", "45 to 54", "55 to 64", "65 or over"];
+    for (const id of ["wellbeing", "finances", "housing", "housingRisk"]) {
+      const field = schema.fields?.find(item => item.id === id);
+      expect(field?.when, id).toEqual({ field: "ageBand", in: adultBands });
+    }
+    const section = schema.fields?.find(item => item.type === "section" && item.label === "If you are 16 or 17");
+    expect(section).toBeDefined();
+    expect(section?.note).toContain("Childline");
+    expect(section?.note).toContain("85258");
   });
 
   it("uses the secure database endpoint and stays noindex and nofollow", () => {

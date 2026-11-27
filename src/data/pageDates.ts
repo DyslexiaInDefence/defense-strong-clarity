@@ -33,7 +33,7 @@ export const PAGE_DATES: Readonly<Record<string, string>> = {
   "/governance/transparency": "2026-03-01",
   "/governance/code-of-conduct": "2026-03-01",
   "/governance/safeguarding": "2026-11-02",
-  "/governance/privacy": "2026-11-21",
+  "/governance/privacy": "2026-11-27",
   "/partner": "2026-11-14",
   "/join": "2026-11-16",
   "/contact": "2026-10-25",

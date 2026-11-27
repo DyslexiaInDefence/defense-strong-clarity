@@ -83,7 +83,7 @@ describe("Page date rules", () => {
     expect(PAGE_DATES["/governance/transparency"]).toBe("2026-03-01");
     expect(PAGE_DATES["/governance/code-of-conduct"]).toBe("2026-03-01");
     expect(PAGE_DATES["/governance/safeguarding"]).toBe("2026-11-02");
-    expect(PAGE_DATES["/governance/privacy"]).toBe("2026-11-21");
+    expect(PAGE_DATES["/governance/privacy"]).toBe("2026-11-27");
     expect(PAGE_DATES["/contact"]).toBe("2026-10-25");
     expect(formatPageDate("2026-10-24")).toBe("24 October 2026");
   });

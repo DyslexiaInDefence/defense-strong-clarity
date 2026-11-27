@@ -81,7 +81,7 @@ const PrivacyNoticePage = () => (
         We do not ask for your name, email or any contact details, and we ask you not to include names, schools, units, dates or contact details in written answers.
       </p>
       <p className="text-muted-foreground mb-3">
-        We ask about your connection to Defence and your experience of dyslexia or other neurodivergent conditions. If you add Part 2 and choose to answer them, we also ask where you live, whether you have needed help and not got it, how you are getting by financially, whether your work uses your skills, and how you rate your mental wellbeing. Every one of these questions is optional and has a Prefer not to say answer. Information about conditions, diagnosis and mental wellbeing is health information.
+        We ask about your connection to Defence and your experience of dyslexia or other neurodivergent conditions. If you add Part 2 and choose to answer them, we also ask where you live, whether you have needed help and not got it, how you are getting by financially, whether your work uses your skills, and how you rate your mental wellbeing. We ask about where you live, how you are getting by financially and your mental wellbeing only if you tell us you are 18 or over. Every one of these questions is optional and has a Prefer not to say answer. Information about conditions, diagnosis and mental wellbeing is health information.
       </p>
       <p className="text-muted-foreground mb-3">
         The survey has two parts. Part 1 is saved when you submit it. Part 2 is optional and is saved against the same reference code.
@@ -90,7 +90,7 @@ const PrivacyNoticePage = () => (
         After you submit you receive a reference code. If you want your response removed, email <a href="mailto:contact@dyslexiaindefence.com" className="text-primary underline underline-offset-2">contact@dyslexiaindefence.com</a> with the code. Because we do not know who you are, we cannot find a response without its code.
       </p>
       <p className="text-muted-foreground mb-3">
-        Our legal basis is your consent (Article 6(1)(a) UK GDPR) and, for health information, your explicit consent (Article 9(2)(a)), given by ticking the boxes before you submit. If you are 16 or 17 you can consent in your own right.
+        Our legal basis is your consent (Article 6(1)(a) UK GDPR) and, for health information, your explicit consent (Article 9(2)(a)), given by ticking the boxes before you submit. If you are 16 or 17 you can consent in your own right. If you tell us you are 16 or 17, we do not ask about mental wellbeing, money or housing. We show you Childline (free on 0800 1111 at any time) and Shout (free, text SHOUT to 85258 at any time). We do not promote this survey on platforms aimed at people under 18.
       </p>
       <p className="text-muted-foreground mb-3">
         Only the directors see individual responses. We never sell or share individual responses. We publish only anonymous results, and never for a group smaller than 10 people.
