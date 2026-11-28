@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from "@/lib/router-compat";
 import { Moon, Sun, Type, Zap, Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAccessibility } from "@/contexts/AccessibilityContext";
+import SiteSearch from "@/components/SiteSearch";
 
 
 export type NavChild = { label: string; to: string };
@@ -139,7 +140,7 @@ const Navbar = () => {
       role="navigation"
       aria-label="Main navigation">
       
-      <div className="container mx-auto flex items-center justify-between px-4 py-3">
+      <div className="container relative mx-auto flex items-center justify-between px-4 py-3">
         <Link to="/" className="flex min-h-11 items-center gap-2" aria-label="Dyslexia in Defence - Home">
           <img alt="Dyslexia in Defence" className="h-8 w-auto" src="/lovable-uploads/7587c4e2-f331-4595-97c3-f3455bc6fc98.webp" />
         </Link>
@@ -286,6 +287,9 @@ const Navbar = () => {
           </Button>
         </div>
 
+        {/* Search sits outside the menu on every screen size */}
+        <div className="ml-auto flex items-center gap-1 xl:ml-2">
+          <SiteSearch />
         {/* Mobile hamburger */}
         <button
           ref={mobileToggleRef}
@@ -296,6 +300,7 @@ const Navbar = () => {
           
           {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
+        </div>
       </div>
 
       {/* Mobile menu */}

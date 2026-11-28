@@ -111,7 +111,7 @@ describe("Page date rules", () => {
       const text = readFileSync(path, "utf8");
       if (!text.includes("component:") || path.endsWith("__root.tsx")) continue;
       const route = text.match(/createFileRoute\("([^"]+)"\)/)?.[1]?.replace(/\/$/, "");
-      if (!route || route === "/insights/army-guide-preview" || route.startsWith("/newsletters/")) continue;
+      if (!route || route === "/insights/army-guide-preview" || route === "/search" || route.startsWith("/newsletters/")) continue;
       expect(getPageDate(route), route).toBeDefined();
     }
   });

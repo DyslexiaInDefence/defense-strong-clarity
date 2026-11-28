@@ -32,6 +32,8 @@ const REASONABLE_ADJUSTMENTS_CIVILIAN_CONTEXT: Record<string, number> = {
   "src/pages/insights/JSP822vsEqualityActPage.tsx": 5,
   "src/components/whyhere/SupportGraphics.tsx": 1,
   "src/components/whyhere/WhyWeAreHereSection.tsx": 1,
+  // Search synonyms only, never shown to visitors: people may type the civilian term when looking for the Equality Act guide.
+  "src/data/searchKeywords.ts": 2,
 };
 
 // The redesigned pages and the data files they render.

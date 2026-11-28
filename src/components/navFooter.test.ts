@@ -8,7 +8,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("@/lib/router-compat", () => {
   const anchor = ({ to, children, className, end: _end, ...rest }: { to: string; children?: unknown; className?: unknown; end?: boolean }) =>
     createElement("a", { href: to, className: typeof className === "function" ? className({ isActive: false }) : className, ...rest }, children as never);
-  return { Link: anchor, NavLink: anchor, useLocation: () => ({ pathname: "/", search: "" }) };
+  return { Link: anchor, NavLink: anchor, useLocation: () => ({ pathname: "/", search: "" }), useNavigate: () => () => {} };
 });
 vi.mock("@/contexts/AccessibilityContext", () => ({
   useAccessibility: () => ({ darkMode: false, largeText: false, reduceMotion: false, dyslexicFont: false, toggleDarkMode() {}, toggleLargeText() {}, toggleReduceMotion() {}, toggleDyslexicFont() {} }),

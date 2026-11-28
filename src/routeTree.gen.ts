@@ -22,6 +22,7 @@ import { Route as JoinRouteImport } from './routes/join'
 import { Route as PartnerRouteImport } from './routes/partner'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as SearchRouteImport } from './routes/search'
 import { Route as StructureRouteImport } from './routes/structure'
 import { Route as WhyItMattersRouteImport } from './routes/why-it-matters'
 import { Route as AboutIndexRouteImport } from './routes/about/index'
@@ -135,6 +136,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const ResourcesRoute = ResourcesRouteImport.update({
   id: '/resources',
   path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StructureRoute = StructureRouteImport.update({
@@ -422,6 +428,7 @@ export interface FileRoutesByFullPath {
   '/partner': typeof PartnerRoute
   '/privacy': typeof PrivacyRoute
   '/resources': typeof ResourcesRoute
+  '/search': typeof SearchRoute
   '/structure': typeof StructureRoute
   '/why-it-matters': typeof WhyItMattersRoute
   '/about/faq': typeof AboutFaqRoute
@@ -486,6 +493,7 @@ export interface FileRoutesByTo {
   '/partner': typeof PartnerRoute
   '/privacy': typeof PrivacyRoute
   '/resources': typeof ResourcesRoute
+  '/search': typeof SearchRoute
   '/structure': typeof StructureRoute
   '/why-it-matters': typeof WhyItMattersRoute
   '/about/faq': typeof AboutFaqRoute
@@ -551,6 +559,7 @@ export interface FileRoutesById {
   '/partner': typeof PartnerRoute
   '/privacy': typeof PrivacyRoute
   '/resources': typeof ResourcesRoute
+  '/search': typeof SearchRoute
   '/structure': typeof StructureRoute
   '/why-it-matters': typeof WhyItMattersRoute
   '/about/faq': typeof AboutFaqRoute
@@ -617,6 +626,7 @@ export interface FileRouteTypes {
     | '/partner'
     | '/privacy'
     | '/resources'
+    | '/search'
     | '/structure'
     | '/why-it-matters'
     | '/about/faq'
@@ -681,6 +691,7 @@ export interface FileRouteTypes {
     | '/partner'
     | '/privacy'
     | '/resources'
+    | '/search'
     | '/structure'
     | '/why-it-matters'
     | '/about/faq'
@@ -745,6 +756,7 @@ export interface FileRouteTypes {
     | '/partner'
     | '/privacy'
     | '/resources'
+    | '/search'
     | '/structure'
     | '/why-it-matters'
     | '/about/faq'
@@ -810,6 +822,7 @@ export interface RootRouteChildren {
   PartnerRoute: typeof PartnerRoute
   PrivacyRoute: typeof PrivacyRoute
   ResourcesRoute: typeof ResourcesRoute
+  SearchRoute: typeof SearchRoute
   StructureRoute: typeof StructureRoute
   WhyItMattersRoute: typeof WhyItMattersRoute
   AboutFaqRoute: typeof AboutFaqRoute
@@ -952,6 +965,13 @@ declare module '@tanstack/react-router' {
       path: '/resources'
       fullPath: '/resources'
       preLoaderRoute: typeof ResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/structure': {
@@ -1314,6 +1334,7 @@ const rootRouteChildren: RootRouteChildren = {
   PartnerRoute: PartnerRoute,
   PrivacyRoute: PrivacyRoute,
   ResourcesRoute: ResourcesRoute,
+  SearchRoute: SearchRoute,
   StructureRoute: StructureRoute,
   WhyItMattersRoute: WhyItMattersRoute,
   AboutFaqRoute: AboutFaqRoute,
