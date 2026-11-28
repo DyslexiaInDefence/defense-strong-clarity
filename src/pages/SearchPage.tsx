@@ -1,30 +1,37 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { Search } from "lucide-react";
-import type { SearchResult } from "@/lib/search";
+import type { SearchOutcome, SearchResult } from "@/lib/search";
 import { loadSearch } from "@/components/SiteSearch";
+import SearchRoutes, { GOOD_PLACES } from "@/components/SearchRoutes";
 
-const FRONT_DOORS = [
-  { label: "Get support", to: "/support/start-here", text: "Help if you are serving, joining, leaving or supporting someone." },
-  { label: "Get involved", to: "/get-involved", text: "Join the community, share your story or volunteer." },
-  { label: "Partner with us", to: "/partner", text: "For employers, defence industry and organisations." },
-];
+const ResultCard = ({ r, big }: { r: SearchResult; big?: boolean }) => (
+  <Link
+    to={r.path}
+    className={`block rounded-lg border bg-card p-4 transition-colors hover:border-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring ${big ? "border-2 border-primary" : "border-border"}`}
+  >
+    <span className="block text-xs font-semibold uppercase tracking-wide text-primary">{r.type}</span>
+    <span className={`mt-1 block font-semibold text-foreground ${big ? "text-xl" : "text-lg"}`}>{r.title}</span>
+    <span className="mt-1 block text-muted-foreground">{r.description}</span>
+  </Link>
+);
 
 const SearchPage = () => {
-  const { q } = useSearch({ from: "/search" });
+  const { q, exact } = useSearch({ from: "/search" });
   const navigate = useNavigate();
   const [text, setText] = useState(q);
   // null until the index has loaded in the browser, so server and first browser render match.
-  const [results, setResults] = useState<SearchResult[] | null>(null);
+  const [outcome, setOutcome] = useState<SearchOutcome | null>(null);
 
   useEffect(() => setText(q), [q]);
   useEffect(() => {
     let live = true;
-    loadSearch().then((m) => live && setResults(m.searchSite(q)));
+    loadSearch().then((m) => live && setOutcome(m.runSearch(q, { exact: !!exact })));
     return () => { live = false; };
-  }, [q]);
+  }, [q, exact]);
 
   const query = q.trim();
+  const others = outcome?.related.slice(0, 4) ?? [];
 
   return (
     <div className="py-12">
@@ -53,42 +60,69 @@ const SearchPage = () => {
         <div aria-live="polite">
           {!query ? (
             <p className="text-lg text-muted-foreground">Type a word or two to find a page.</p>
-          ) : results === null ? (
+          ) : outcome === null ? (
             <p className="text-lg text-muted-foreground">Searching…</p>
-          ) : results.length > 0 ? (
-            <>
-              <p className="mb-4 text-lg text-foreground">
-                {results.length} {results.length === 1 ? "page" : "pages"} found for "{query}"
-              </p>
-              <ul className="space-y-3">
-                {results.map((r) => (
-                  <li key={r.path}>
-                    <Link to={r.path} className="block rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
-                      <span className="block text-xs font-semibold uppercase tracking-wide text-primary">{r.type}</span>
-                      <span className="mt-1 block text-lg font-semibold text-foreground">{r.title}</span>
-                      <span className="mt-1 block text-muted-foreground">{r.description}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </>
           ) : (
-            <div>
-              <p className="text-lg font-semibold text-foreground">No pages match "{query}".</p>
-              <p className="mt-2 text-muted-foreground">Try a shorter or different word, or start from one of these:</p>
-              <ul className="mt-4 grid gap-3 sm:grid-cols-3">
-                {FRONT_DOORS.map((d) => (
-                  <li key={d.to}>
-                    <Link to={d.to} className="block h-full rounded-lg border border-border bg-card p-4 hover:border-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
-                      <span className="block font-semibold text-primary">{d.label}</span>
-                      <span className="mt-1 block text-sm text-muted-foreground">{d.text}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <>
+              {outcome.correctedTo && (
+                <p className="mb-4 text-lg text-foreground">
+                  Showing results for "<strong>{outcome.correctedTo}</strong>".{" "}
+                  <Link to="/search" search={{ q: query, exact: true }} className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">
+                    Search instead for "{query}"
+                  </Link>
+                </p>
+              )}
+              {outcome.suggestions && (
+                <p className="mb-4 text-lg text-foreground">
+                  Did you mean:{" "}
+                  {outcome.suggestions.map((s, i) => (
+                    <span key={s}>
+                      <Link to="/search" search={{ q: s }} className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">{s}</Link>
+                      {i < outcome.suggestions!.length - 1 ? ", " : "?"}
+                    </span>
+                  ))}
+                </p>
+              )}
+              {outcome.best ? (
+                <>
+                  <h2 className="mb-3 text-xl font-bold text-foreground">{outcome.clear ? "Best match" : "Top results"}</h2>
+                  {outcome.clear ? (
+                    <>
+                      <ResultCard r={outcome.best} big />
+                      {others.length > 0 && (
+                        <>
+                          <h2 className="mb-3 mt-8 text-xl font-bold text-foreground">Other pages that may help</h2>
+                          <ul className="space-y-3">{others.map((r) => <li key={r.path}><ResultCard r={r} /></li>)}</ul>
+                        </>
+                      )}
+                    </>
+                  ) : (
+                    <ul className="space-y-3">{[outcome.best, ...others].map((r) => <li key={r.path}><ResultCard r={r} /></li>)}</ul>
+                  )}
+                </>
+              ) : (
+                <div>
+                  <p className="text-lg font-semibold text-foreground">We couldn't find exactly what you were looking for.</p>
+                  <h2 className="mb-2 mt-6 text-lg font-bold text-foreground">Good places to start</h2>
+                  <ul className="space-y-1">
+                    {GOOD_PLACES.map((g) => (
+                      <li key={g.to}>
+                        <Link to={g.to} className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">{g.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </>
           )}
         </div>
+
+        {query && outcome !== null && (
+          <section aria-labelledby="search-routes-heading" className="mt-10 rounded-lg border border-border bg-card p-5">
+            <h2 id="search-routes-heading" className="mb-4 text-xl font-bold text-foreground">Can't find what you were looking for?</h2>
+            <SearchRoutes />
+          </section>
+        )}
       </div>
     </div>
   );

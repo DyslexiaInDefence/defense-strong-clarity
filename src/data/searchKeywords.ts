@@ -8,12 +8,12 @@ const ABOUT = ["who we are", "about us", "mission", "aims", "history", "CIC", "C
 
 export const SEARCH_KEYWORDS: Record<string, string[]> = {
   "/": ["home", "homepage", "start"],
-  "/currently-serving/standard-learning-credits": ["SLC", "SLCs", "learning credits", "ELC", "ELCs", "enhanced learning credits", "funding", "pay for assessment", "assessment cost", "diagnosis", "dyslexia test", "test", "assessment", "assessor", "forms"],
+  "/currently-serving/standard-learning-credits": ["SLC", "SLCs", "learning credits", "ELC", "ELCs", "enhanced learning credits", "funding", "pay for assessment", "assessment cost", "diagnosis", "dyslexia test", "test", "assessment", "assessor", "forms", "money", "cost", "price", "costs", "fees", "pay"],
   "/currently-serving/army-education-centres": ["AEC", "AECs", "education centre", "education centres", "map", "find my nearest", "learning credits advice"],
-  "/support/currently-serving": ["serving", "regular", "reserve", "reservist", "civil servant", "civil service", "DDN", "Defence Dyslexia Network", "in service"],
+  "/support/currently-serving": ["serving", "regular", "reserve", "reservist", "civil servant", "civil service", "DDN", "Defence Dyslexia Network", "in service", "exams", "extra time", "work", "workplace", "courses", "training"],
   "/support/thinking-of-joining": ["joining", "recruitment", "recruit", "recruiter", "apply", "application", "eligibility", "enlist", "enlisting", "entry standards"],
-  "/support/leaving-or-left-service": ["leaving", "left", "veteran", "veterans", "ex-forces", "civvy street", "resettlement", "transition", "discharge", "civilian", "employment", "jobs"],
-  "/support/supporting-someone": ["family", "parent", "partner", "friend", "manager", "commander", "instructor", "colleague", "line manager", "support a child"],
+  "/support/leaving-or-left-service": ["leaving", "left", "veteran", "veterans", "ex-forces", "civvy street", "resettlement", "transition", "discharge", "civilian", "employment", "jobs", "career after service", "work after service"],
+  "/support/supporting-someone": ["family", "parent", "partner", "friend", "manager", "commander", "instructor", "colleague", "line manager", "support a child", "child", "children", "kids", "son", "daughter", "husband", "wife", "spouse"],
   "/support/start-here": ["help", "where do I start", "get help", "get support", "support", "first step"],
   "/support/guidance": ["guides", "guidance", "library", "how to", "advice"],
   "/support/downloads-and-tools": ["forms", "templates", "downloads", "documents", "SLC forms", "directory", "tools"],
@@ -50,4 +50,28 @@ export const SEARCH_KEYWORDS: Record<string, string[]> = {
   "/contact": ["contact", "email", "get in touch", "LinkedIn", "Discord", "enquiries"],
   "/accessibility": ["accessibility", "accessible", "dyslexia friendly", "text size", "OpenDyslexic", "font", "dark mode"],
   "/community": ["community", "Discord", "peer support"],
+  "/lived-experiences/lisa-hodge-civil-servant": ["civil servant story", "diagnosed at 32", "undiagnosed", "Defence Dyslexia Network", "DDN"],
+  "/lived-experiences/staff-sergeant-kirk-davis-british-army": ["staff sergeant", "imposter syndrome", "belonging", "soldier story"],
+  "/lived-experiences/symon-smith-british-army-veteran": ["veteran story", "founder story", "leaving the Army"],
+  "/lived-experiences/major-lena-beardsell": ["major", "officer story", "Operation HERRICK", "Sandhurst", "teaching"],
+  "/lived-experiences/liz-oliver-british-army-veteran": ["veteran story", "Royal Army Medical Corps", "undiagnosed", "late diagnosis", "Environmental Health Technician"],
+};
+
+/**
+ * Safety net of common misspellings, checked before any fuzzy correction. Keys are the typed word
+ * (lowercase), values the word to search for instead.
+ */
+export const SEARCH_MISSPELLINGS: Record<string, string> = {
+  dislexia: "dyslexia", dyslexa: "dyslexia", dyslexsia: "dyslexia", dylsexia: "dyslexia", disleksia: "dyslexia",
+  dyslexcia: "dyslexia", dislexic: "dyslexic", dyslexic: "dyslexic", dsylexia: "dyslexia", dixlexia: "dyslexia",
+  assesment: "assessment", assesement: "assessment", asessment: "assessment", assessmant: "assessment", assesmant: "assessment",
+  resetlement: "resettlement", resettlment: "resettlement", resettelment: "resettlement", resetelment: "resettlement",
+  vetrans: "veterans", vetrens: "veterans", veterens: "veterans", vetran: "veteran", veteren: "veteran",
+  armey: "army", army: "army", arym: "army", navey: "navy", navvy: "navy", rafe: "raf",
+  suport: "support", suppot: "support", supprt: "support", sopport: "support", surport: "support",
+  diagnoses: "diagnosis", diagnosys: "diagnosis", diagnosed: "diagnosed", diagnoised: "diagnosed", diagnossis: "diagnosis", diognosis: "diagnosis",
+  discrimation: "discrimination", descrimination: "discrimination", discrimanation: "discrimination",
+  equalty: "equality", equallity: "equality", equility: "equality",
+  lerning: "learning", learnin: "learning", credets: "credits", creddits: "credits", credits: "credits",
+  recrutment: "recruitment", recruitmant: "recruitment", eligability: "eligibility", eligebility: "eligibility",
 };

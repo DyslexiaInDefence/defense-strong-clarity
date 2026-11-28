@@ -1,7 +1,8 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 import { useLocation, useNavigate } from "@/lib/router-compat";
-import type { SearchResult } from "@/lib/search";
+import type { SearchOutcome } from "@/lib/search";
+import SearchRoutes from "@/components/SearchRoutes";
 
 type SearchModule = typeof import("@/lib/search");
 let modulePromise: Promise<SearchModule> | null = null;
@@ -11,7 +12,7 @@ export const loadSearch = () => (modulePromise ??= import("@/lib/search"));
 const SiteSearch = () => {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<SearchResult[]>([]);
+  const [outcome, setOutcome] = useState<SearchOutcome | null>(null);
   const [active, setActive] = useState(-1);
   const [mod, setMod] = useState<SearchModule | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -28,7 +29,7 @@ const SiteSearch = () => {
   }, [open]);
 
   useEffect(() => {
-    setResults(mod && query.trim() ? mod.searchSite(query, 6) : []);
+    setOutcome(mod && query.trim() ? mod.runSearch(query, { limit: 3 }) : null);
     setActive(-1);
   }, [query, mod]);
 
@@ -77,7 +78,13 @@ const SiteSearch = () => {
     }
   };
 
+  const results = outcome?.results.slice(0, 3) ?? [];
   const showList = open && query.trim().length > 0 && mod;
+  const correction = outcome?.correctedTo ? `Showing results for ${outcome.correctedTo}. ` : outcome?.suggestions ? `Did you mean ${outcome.suggestions.join(" or ")}? ` : "";
+  const announce = !showList ? "" : results.length
+    ? `${correction}${results.length} results${outcome?.clear ? ", best match first" : ""}. Use the up and down arrows to choose.`
+    : `${correction}No exact match. Routes to help are shown.`;
+  const searchFor = (q: string, exact = false) => { setOpen(false); navigate(`/search?q=${encodeURIComponent(q)}${exact ? "&exact=1" : ""}`); };
 
   return (
     <>
@@ -122,8 +129,27 @@ const SiteSearch = () => {
             />
           </div>
           <p className="sr-only" aria-live="polite">
-            {showList ? (results.length ? `${results.length} results. Use the up and down arrows to choose.` : "No results.") : ""}
+            {announce}
           </p>
+          {showList && outcome?.correctedTo && (
+            <p className="mt-2 px-1 text-sm text-foreground">
+              Showing results for "<strong>{outcome.correctedTo}</strong>".{" "}
+              <button type="button" onClick={() => searchFor(query.trim(), true)} className="min-h-11 font-semibold text-primary underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
+                Search instead for "{query.trim()}"
+              </button>
+            </p>
+          )}
+          {showList && outcome?.suggestions && (
+            <p className="mt-2 px-1 text-sm text-foreground">
+              Did you mean:{" "}
+              {outcome.suggestions.map((sug, i) => (
+                <span key={sug}>
+                  <button type="button" onClick={() => setQuery(sug)} className="min-h-11 font-semibold text-primary underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">{sug}</button>
+                  {i < outcome.suggestions!.length - 1 ? ", " : "?"}
+                </span>
+              ))}
+            </p>
+          )}
           {showList && (
             results.length > 0 ? (
               <ul id={`${listId}-list`} role="listbox" aria-label="Search suggestions" className="mt-2 max-h-[60vh] overflow-y-auto">
@@ -138,6 +164,7 @@ const SiteSearch = () => {
                     onMouseEnter={() => setActive(i)}
                     className={`cursor-pointer rounded-md px-3 py-2 ${i === active ? "bg-secondary ring-2 ring-ring" : ""}`}
                   >
+                    {i === 0 && outcome?.clear && <span className="mb-1 inline-block rounded-sm bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">Best match</span>}
                     <span className="block text-xs font-semibold uppercase tracking-wide text-primary">{r.type}</span>
                     <span className="block font-semibold text-foreground">{r.title}</span>
                     <span className="block truncate text-sm text-muted-foreground">{r.description}</span>
@@ -146,7 +173,7 @@ const SiteSearch = () => {
                 <li className="mt-1 border-t border-border pt-2">
                   <button
                     type="button"
-                    onClick={() => { setOpen(false); navigate(`/search?q=${encodeURIComponent(query.trim())}`); }}
+                    onClick={() => searchFor(query.trim())}
                     className="min-h-11 w-full rounded-md px-3 text-left text-sm font-semibold text-primary hover:bg-secondary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     See all results
@@ -155,15 +182,8 @@ const SiteSearch = () => {
               </ul>
             ) : (
               <div id={`${listId}-list`} className="mt-3 px-1 text-sm text-foreground">
-                <p className="font-semibold">No pages match "{query.trim()}".</p>
-                <p className="mt-1 text-muted-foreground">Try a shorter word, or start from one of these:</p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {([["Get support", "/support/start-here"], ["Get involved", "/get-involved"], ["Partner with us", "/partner"]] as const).map(([label, to]) => (
-                    <button key={to} type="button" onClick={() => go(to)} className="min-h-11 rounded-full border border-border px-4 font-semibold text-primary hover:bg-secondary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
-                      {label}
-                    </button>
-                  ))}
-                </div>
+                <p className="mb-3 font-semibold">We couldn't find exactly what you were looking for.</p>
+                <SearchRoutes onNavigate={() => setOpen(false)} />
               </div>
             )
           )}
