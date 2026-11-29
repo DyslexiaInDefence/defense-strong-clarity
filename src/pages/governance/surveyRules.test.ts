@@ -40,11 +40,11 @@ describe("Live survey consent requirements", () => {
   });
 });
 
-describe("Live survey SF6 and PN5 schema", () => {
-  it("uses form version SF6 and privacy notice PN5 throughout", () => {
-    expect(schema.version).toBe("SF6");
+describe("Live survey SF7 and PN5 schema", () => {
+  it("uses form version SF7 and privacy notice PN5 throughout", () => {
+    expect(schema.version).toBe("SF7");
     expect(schema.privacyVersion).toBe("PN5");
-    expect(html).toContain("Form version SF6, privacy notice version PN5.");
+    expect(html).toContain("Form version SF7, privacy notice version PN5.");
     expect(html).toContain("surveyVersion: SCHEMA.version, privacyVersion: SCHEMA.privacyVersion");
   });
 
