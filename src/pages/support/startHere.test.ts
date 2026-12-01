@@ -654,7 +654,7 @@ describe("Staged support page boundaries", () => {
     expect(readFileSync("public/llms.txt", "utf8").includes("(/get-involved)")).toBe(true);
     expect(readFileSync("public/llms.txt", "utf8").includes("get-involved-preview")).toBe(false);
     expect(readFileSync("src/lib/seo.ts", "utf8").includes("get-involved")).toBe(true);
-    expect(getPageDate("/get-involved")).toBe("2026-11-14");
+    expect(getPageDate("/get-involved")).toBe("2026-12-01");
   });
 
   it("serves Get involved at /get-involved, public, without the banner and outside Get support", () => {
@@ -700,7 +700,9 @@ describe("Staged support page boundaries", () => {
     expect(page).toContain("Open to adults aged 18 and over.");
     expect(page).not.toContain("\u2014");
     const text = page.toLowerCase();
-    for (const phrase of ["free", "£", "no cost", "consent", "legally required to declare", "dyslexia is not a barrier", "reasonable adjustments"]) expect(text.includes(phrase), phrase).toBe(false);
+    for (const phrase of ["£", "no cost", "consent", "legally required to declare", "dyslexia is not a barrier", "reasonable adjustments"]) expect(text.includes(phrase), phrase).toBe(false);
+    // "free" is allowed only in the Add your voice survey sentence added on 1 December 2026, never as a general cost claim.
+    expect(page.split("\n").filter(line => line.toLowerCase().includes("free")).map(line => line.trim())).toEqual(['<p className="mb-2 max-w-3xl text-lg leading-relaxed">Tell us what it has been like for you, in a free and anonymous survey. It takes about 3 minutes.</p>']);
     // The live Share your story banner has no consent sentence, so none is added here.
     expect(readFileSync("src/components/ShareLivedExperienceBanner.tsx", "utf8").toLowerCase()).not.toContain("consent");
   });
@@ -1073,12 +1075,12 @@ describe("Switch-over step 1: final addresses", () => {
 
   it("moves the moved pages' sitemap and page dates to their public launch on 14 November 2026 (step 4)", () => {
     const sitemap = readFileSync("public/sitemap.xml", "utf8");
-    for (const path of ["/about", "/partner", "/lived-experiences", "/insights/understanding-dyslexia", "/currently-serving/standard-learning-credits", "/get-involved"]) {
+    for (const path of ["/about", "/partner", "/lived-experiences", "/insights/understanding-dyslexia", "/currently-serving/standard-learning-credits"]) {
       expect(getPageDate(path), path).toBe("2026-11-14");
       expect(sitemap, path).toContain(`<loc>https://dyslexiaindefence.com${path}</loc>\n    <lastmod>2026-11-14</lastmod>`);
     }
-    // Serving now changed again in Homepage Prompt A, and Insights again in Prompt D.
-    for (const [path, date] of [["/support/currently-serving", "2026-11-16"], ["/insights", "2026-11-17"]] as const) {
+    // Serving now changed again in Homepage Prompt A, Insights again in Prompt D, and Get involved gained its survey panel on 1 December 2026.
+    for (const [path, date] of [["/support/currently-serving", "2026-11-16"], ["/insights", "2026-11-17"], ["/get-involved", "2026-12-01"]] as const) {
       expect(getPageDate(path), path).toBe(date);
       expect(sitemap, path).toContain(`<loc>https://dyslexiaindefence.com${path}</loc>\n    <lastmod>${date}</lastmod>`);
     }

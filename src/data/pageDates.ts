@@ -51,7 +51,7 @@ export const PAGE_DATES: Readonly<Record<string, string>> = {
   "/support/thinking-of-joining": "2026-11-14",
   "/support/start-here": "2026-11-14",
   "/insights/understanding-dyslexia": "2026-11-14",
-  "/get-involved": "2026-11-14",
+  "/get-involved": "2026-12-01",
 };
 
 // Only change this when the underlying figures are refreshed.

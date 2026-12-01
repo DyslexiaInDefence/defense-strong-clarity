@@ -189,4 +189,15 @@ describe("November survey privacy and Evidence wording", () => {
     expect(page).toContain("responses so far</p>");
     expect(page).not.toContain("setInterval");
   });
+
+  it("places the Add your voice panel on Get involved between Join the Network and Ways to take part", () => {
+    const page = read("src/pages/GetInvolvedHubPage.tsx");
+    const panel = page.indexOf('aria-labelledby="take-the-survey"');
+    expect(panel).toBeGreaterThan(page.indexOf('id="join-network"'));
+    expect(panel).toBeLessThan(page.indexOf('aria-labelledby="ways-to-take-part"'));
+    expect(page).toContain('id="take-the-survey"');
+    expect(page).toContain('<a href="/your-voice.html"');
+    // The survey page stays out of the sitemap and out of search.
+    expect(read("public/sitemap.xml")).not.toContain("/your-voice.html");
+  });
 });

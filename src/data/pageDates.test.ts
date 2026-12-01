@@ -16,7 +16,6 @@ const NOV_14_PAGES = [
   "/about",
   "/partner",
   "/lived-experiences",
-  "/get-involved",
   "/insights/understanding-dyslexia",
   "/currently-serving/standard-learning-credits",
   "/support/start-here",
@@ -60,6 +59,9 @@ const NOV_17_PAGES = ["/insights"];
 // The Evidence survey band and Privacy Notice changed on 21 November 2026.
 const NOV_21_PAGES = ["/evidence"];
 
+// The Get involved page gained the Add your voice survey panel on 1 December 2026.
+const DEC_01_PAGES = ["/get-involved"];
+
 describe("Page date rules", () => {
   it("maps every page to its honest content date", () => {
     expect(Object.keys(PAGE_DATES)).toHaveLength(47);
@@ -71,12 +73,14 @@ describe("Page date rules", () => {
       if (NOV_16_PAGES.includes(path)) continue;
       if (NOV_17_PAGES.includes(path)) continue;
       if (NOV_21_PAGES.includes(path)) continue;
+      if (DEC_01_PAGES.includes(path)) continue;
       expect(date, path).toBe("2026-10-24");
     }
     for (const path of NOV_14_PAGES) expect(PAGE_DATES[path], path).toBe("2026-11-14");
     for (const path of NOV_16_PAGES) expect(PAGE_DATES[path], path).toBe("2026-11-16");
     for (const path of NOV_17_PAGES) expect(PAGE_DATES[path], path).toBe("2026-11-17");
     for (const path of NOV_21_PAGES) expect(PAGE_DATES[path], path).toBe("2026-11-21");
+    for (const path of DEC_01_PAGES) expect(PAGE_DATES[path], path).toBe("2026-12-01");
     expect(PAGE_DATES["/governance"]).toBe("2026-08-08");
     expect(PAGE_DATES["/governance/founder"]).toBe("2026-08-08");
     expect(PAGE_DATES["/governance/sponsorship"]).toBe("2026-03-01");
@@ -123,8 +127,8 @@ describe("Page date rules", () => {
   });
 
   it("dates every page made public in step 4 and gives it WebPage and BreadcrumbList data only", () => {
-    for (const path of [...NOV_14_PAGES, ...PROMPT_A_PAGES, ...NOV_17_PAGES, ...NOV_21_PAGES]) {
-      expect(getPageDate(path), path).toBe(NOV_21_PAGES.includes(path) ? "2026-11-21" : NOV_17_PAGES.includes(path) ? "2026-11-17" : PROMPT_A_PAGES.includes(path) ? "2026-11-16" : "2026-11-14");
+    for (const path of [...NOV_14_PAGES, ...PROMPT_A_PAGES, ...NOV_17_PAGES, ...NOV_21_PAGES, ...DEC_01_PAGES]) {
+      expect(getPageDate(path), path).toBe(DEC_01_PAGES.includes(path) ? "2026-12-01" : NOV_21_PAGES.includes(path) ? "2026-11-21" : NOV_17_PAGES.includes(path) ? "2026-11-17" : PROMPT_A_PAGES.includes(path) ? "2026-11-16" : "2026-11-14");
       const head = pageHead(path);
       const types = ("scripts" in head ? head.scripts ?? [] : []).map(script => JSON.parse(script.children)["@type"]);
       expect(types, path).toEqual(["WebPage", "BreadcrumbList"]);

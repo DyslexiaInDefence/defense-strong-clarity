@@ -60,6 +60,16 @@ export default function GetInvolvedHubPage() {
           </Button>
         </section>
 
+        <section aria-labelledby="take-the-survey" className="mb-12 rounded-lg bg-brand-navy p-5 text-brand-navy-foreground sm:p-8">
+          <p className="mb-2 text-sm font-semibold text-brand-navy-foreground">Our survey</p>
+          <h2 id="take-the-survey" className="mb-3 text-2xl font-bold">Add your voice</h2>
+          <p className="mb-2 max-w-3xl text-lg leading-relaxed">Tell us what it has been like for you, in a free and anonymous survey. It takes about 3 minutes.</p>
+          <p className="mb-6 max-w-3xl text-base leading-relaxed">Open to anyone with a connection to Defence, aged 16 or over.</p>
+          <Button asChild size="lg" className="min-h-12 h-auto max-w-full whitespace-normal rounded-full bg-brand-navy-foreground px-8 py-3 text-base font-bold text-brand-navy hover:bg-brand-navy-foreground/90 focus-visible:ring-brand-navy-foreground focus-visible:ring-offset-brand-navy">
+            <a href="/your-voice.html">Take the survey<ArrowRight aria-hidden="true" className="size-4 shrink-0" /></a>
+          </Button>
+        </section>
+
         <section aria-labelledby="ways-to-take-part" className="mb-12">
           <h2 id="ways-to-take-part" className="mb-6 text-2xl font-bold">Ways to take part</h2>
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
