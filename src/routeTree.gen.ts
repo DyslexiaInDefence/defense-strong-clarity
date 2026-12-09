@@ -62,6 +62,7 @@ import { Route as LivedExperiencesStaffSergeantKirkDavisBritishArmyRouteImport }
 import { Route as LivedExperiencesSymonSmithBritishArmyVeteranRouteImport } from './routes/lived-experiences/symon-smith-british-army-veteran'
 import { Route as NewslettersOctober2026RouteImport } from './routes/newsletters/october-2026'
 import { Route as SupportIndexRouteImport } from './routes/support/index'
+import { Route as SupportCivilServiceToolkitRouteImport } from './routes/support/civil-service-toolkit'
 import { Route as SupportCurrentlyServingRouteImport } from './routes/support/currently-serving'
 import { Route as SupportDownloadsAndToolsRouteImport } from './routes/support/downloads-and-tools'
 import { Route as SupportFaqRouteImport } from './routes/support/faq'
@@ -358,6 +359,12 @@ const SupportIndexRoute = SupportIndexRouteImport.update({
   path: '/support/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SupportCivilServiceToolkitRoute =
+  SupportCivilServiceToolkitRouteImport.update({
+    id: '/support/civil-service-toolkit',
+    path: '/support/civil-service-toolkit',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SupportCurrentlyServingRoute = SupportCurrentlyServingRouteImport.update({
   id: '/support/currently-serving',
   path: '/support/currently-serving',
@@ -462,6 +469,7 @@ export interface FileRoutesByFullPath {
   '/lived-experiences/staff-sergeant-kirk-davis-british-army': typeof LivedExperiencesStaffSergeantKirkDavisBritishArmyRoute
   '/lived-experiences/symon-smith-british-army-veteran': typeof LivedExperiencesSymonSmithBritishArmyVeteranRoute
   '/newsletters/october-2026': typeof NewslettersOctober2026Route
+  '/support/civil-service-toolkit': typeof SupportCivilServiceToolkitRoute
   '/support/currently-serving': typeof SupportCurrentlyServingRoute
   '/support/downloads-and-tools': typeof SupportDownloadsAndToolsRoute
   '/support/faq': typeof SupportFaqRoute
@@ -527,6 +535,7 @@ export interface FileRoutesByTo {
   '/lived-experiences/staff-sergeant-kirk-davis-british-army': typeof LivedExperiencesStaffSergeantKirkDavisBritishArmyRoute
   '/lived-experiences/symon-smith-british-army-veteran': typeof LivedExperiencesSymonSmithBritishArmyVeteranRoute
   '/newsletters/october-2026': typeof NewslettersOctober2026Route
+  '/support/civil-service-toolkit': typeof SupportCivilServiceToolkitRoute
   '/support/currently-serving': typeof SupportCurrentlyServingRoute
   '/support/downloads-and-tools': typeof SupportDownloadsAndToolsRoute
   '/support/faq': typeof SupportFaqRoute
@@ -593,6 +602,7 @@ export interface FileRoutesById {
   '/lived-experiences/staff-sergeant-kirk-davis-british-army': typeof LivedExperiencesStaffSergeantKirkDavisBritishArmyRoute
   '/lived-experiences/symon-smith-british-army-veteran': typeof LivedExperiencesSymonSmithBritishArmyVeteranRoute
   '/newsletters/october-2026': typeof NewslettersOctober2026Route
+  '/support/civil-service-toolkit': typeof SupportCivilServiceToolkitRoute
   '/support/currently-serving': typeof SupportCurrentlyServingRoute
   '/support/downloads-and-tools': typeof SupportDownloadsAndToolsRoute
   '/support/faq': typeof SupportFaqRoute
@@ -660,6 +670,7 @@ export interface FileRouteTypes {
     | '/lived-experiences/staff-sergeant-kirk-davis-british-army'
     | '/lived-experiences/symon-smith-british-army-veteran'
     | '/newsletters/october-2026'
+    | '/support/civil-service-toolkit'
     | '/support/currently-serving'
     | '/support/downloads-and-tools'
     | '/support/faq'
@@ -725,6 +736,7 @@ export interface FileRouteTypes {
     | '/lived-experiences/staff-sergeant-kirk-davis-british-army'
     | '/lived-experiences/symon-smith-british-army-veteran'
     | '/newsletters/october-2026'
+    | '/support/civil-service-toolkit'
     | '/support/currently-serving'
     | '/support/downloads-and-tools'
     | '/support/faq'
@@ -790,6 +802,7 @@ export interface FileRouteTypes {
     | '/lived-experiences/staff-sergeant-kirk-davis-british-army'
     | '/lived-experiences/symon-smith-british-army-veteran'
     | '/newsletters/october-2026'
+    | '/support/civil-service-toolkit'
     | '/support/currently-serving'
     | '/support/downloads-and-tools'
     | '/support/faq'
@@ -856,6 +869,7 @@ export interface RootRouteChildren {
   LivedExperiencesStaffSergeantKirkDavisBritishArmyRoute: typeof LivedExperiencesStaffSergeantKirkDavisBritishArmyRoute
   LivedExperiencesSymonSmithBritishArmyVeteranRoute: typeof LivedExperiencesSymonSmithBritishArmyVeteranRoute
   NewslettersOctober2026Route: typeof NewslettersOctober2026Route
+  SupportCivilServiceToolkitRoute: typeof SupportCivilServiceToolkitRoute
   SupportCurrentlyServingRoute: typeof SupportCurrentlyServingRoute
   SupportDownloadsAndToolsRoute: typeof SupportDownloadsAndToolsRoute
   SupportFaqRoute: typeof SupportFaqRoute
@@ -1247,6 +1261,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SupportIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/support/civil-service-toolkit': {
+      id: '/support/civil-service-toolkit'
+      path: '/support/civil-service-toolkit'
+      fullPath: '/support/civil-service-toolkit'
+      preLoaderRoute: typeof SupportCivilServiceToolkitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/support/currently-serving': {
       id: '/support/currently-serving'
       path: '/support/currently-serving'
@@ -1384,6 +1405,7 @@ const rootRouteChildren: RootRouteChildren = {
   LivedExperiencesSymonSmithBritishArmyVeteranRoute:
     LivedExperiencesSymonSmithBritishArmyVeteranRoute,
   NewslettersOctober2026Route: NewslettersOctober2026Route,
+  SupportCivilServiceToolkitRoute: SupportCivilServiceToolkitRoute,
   SupportCurrentlyServingRoute: SupportCurrentlyServingRoute,
   SupportDownloadsAndToolsRoute: SupportDownloadsAndToolsRoute,
   SupportFaqRoute: SupportFaqRoute,

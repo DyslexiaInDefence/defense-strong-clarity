@@ -136,6 +136,17 @@ export default function ServingNowPage() {
           </div>
         </section>
 
+        <section aria-labelledby="civil-servants-heading" className={`${panelClass} mb-12`}>
+          <h2 id="civil-servants-heading" className="mb-3 text-2xl font-bold">Civil servants</h2>
+          <p className="mb-5 max-w-3xl text-base leading-relaxed">
+            Working in Defence as a civil servant? The Civil Service line managers toolkit explains common workplace
+            situations and how to ask for adjustments.
+          </p>
+          <Button asChild className="min-h-11 h-auto max-w-full whitespace-normal py-3 text-base">
+            <Link to="/support/civil-service-toolkit">Read the toolkit summary<ChevronRight aria-hidden="true" className="size-4" /></Link>
+          </Button>
+        </section>
+
         <section aria-labelledby="service-resources-heading" className="mb-12">
           <h2 id="service-resources-heading" className="mb-6 text-2xl font-bold">Resources by Service</h2>
           <Accordion type="multiple" className="rounded-lg border border-border bg-card">

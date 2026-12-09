@@ -129,7 +129,7 @@ describe("Support beyond us page", () => {
     expect(getPageDate(PATH)).toBe("2026-11-16");
     const sitemap = read("public/sitemap.xml");
     expect(sitemap).toMatch(/<loc>https:\/\/dyslexiaindefence\.com\/support\/support-beyond-us<\/loc>\s*<lastmod>2026-11-16<\/lastmod>/);
-    expect(sitemap.match(/<url>/g)).toHaveLength(46);
+    expect(sitemap.match(/<url>/g)).toHaveLength(47);
     const llms = read("public/llms.txt").split("\n").find(line => line.includes(`](${PATH})`));
     expect(llms).toBe("- [Support beyond us](/support/support-beyond-us): Other organisations offering mental health and wellbeing, local, neurodiversity, and transition and employment support.");
     const entry = PUBLIC_PAGES[PATH];

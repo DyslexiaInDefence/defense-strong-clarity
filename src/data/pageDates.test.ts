@@ -62,9 +62,12 @@ const NOV_21_PAGES = ["/evidence"];
 // The Get involved page gained the Add your voice survey panel on 1 December 2026.
 const DEC_01_PAGES = ["/get-involved"];
 
+// The Civil service toolkit page was added on 9 December 2026.
+const DEC_09_PAGES = ["/support/civil-service-toolkit"];
+
 describe("Page date rules", () => {
   it("maps every page to its honest content date", () => {
-    expect(Object.keys(PAGE_DATES)).toHaveLength(47);
+    expect(Object.keys(PAGE_DATES)).toHaveLength(48);
     for (const [path, date] of Object.entries(PAGE_DATES)) {
       if (path.startsWith("/governance")) continue;
       if (path === "/contact") continue;
@@ -74,8 +77,10 @@ describe("Page date rules", () => {
       if (NOV_17_PAGES.includes(path)) continue;
       if (NOV_21_PAGES.includes(path)) continue;
       if (DEC_01_PAGES.includes(path)) continue;
+      if (DEC_09_PAGES.includes(path)) continue;
       expect(date, path).toBe("2026-10-24");
     }
+    for (const path of DEC_09_PAGES) expect(PAGE_DATES[path], path).toBe("2026-12-09");
     for (const path of NOV_14_PAGES) expect(PAGE_DATES[path], path).toBe("2026-11-14");
     for (const path of NOV_16_PAGES) expect(PAGE_DATES[path], path).toBe("2026-11-16");
     for (const path of NOV_17_PAGES) expect(PAGE_DATES[path], path).toBe("2026-11-17");

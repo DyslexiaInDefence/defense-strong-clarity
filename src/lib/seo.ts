@@ -272,6 +272,12 @@ export const PUBLIC_PAGES: Record<string, PageSEO> = {
     priority: 0.7,
     indexable: true,
   },
+  "/support/civil-service-toolkit": {
+    title: "Line managers toolkit for dyslexia and dyspraxia | Dyslexia in Defence",
+    description: "A summary of the Civil Service line managers toolkit on dyslexia, dyspraxia, dyscalculia and dysgraphia: everyday situations, what helps and workplace adjustments.",
+    priority: 0.6,
+    indexable: true,
+  },
   "/support/downloads-and-tools": {
     title: "Downloads and tools | Dyslexia in Defence",
     description: "Forms, directories and guides on dyslexia in UK Defence, grouped by what you want to do, including Standard Learning Credits forms for an assessment.",

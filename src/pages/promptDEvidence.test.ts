@@ -201,7 +201,7 @@ describe("Sitemap conflict and count", () => {
     expect(PAGE_DATES["/community"]).toBe("2026-11-16");
   });
 
-  it("still lists 46 addresses", () => {
-    expect(sitemap().match(/<url>/g)).toHaveLength(46);
+  it("still lists 47 addresses", () => {
+    expect(sitemap().match(/<url>/g)).toHaveLength(47);
   });
 });

@@ -42,6 +42,7 @@ export const PAGE_BREADCRUMBS: Readonly<Record<string, readonly Crumb[]>> = {
   "/support/supporting-someone": [HOME, GET_SUPPORT, START_HERE, { name: "Supporting someone" }],
   "/support/guidance": [HOME, GET_SUPPORT, { name: "Guidance" }],
   "/support/downloads-and-tools": [HOME, GET_SUPPORT, { name: "Downloads and tools" }],
+  "/support/civil-service-toolkit": [HOME, GET_SUPPORT, { name: "Civil service toolkit" }],
   "/support/faq": [HOME, GET_SUPPORT, { name: "FAQ" }],
   "/support/support-beyond-us": [HOME, GET_SUPPORT, { name: "Support beyond us" }],
   "/support/how-you-think-and-learn": [HOME, GET_SUPPORT, { name: "Guidance", path: "/support/guidance" }, { name: "Understanding how you think and learn" }],

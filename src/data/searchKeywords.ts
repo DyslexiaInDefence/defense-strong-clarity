@@ -18,6 +18,7 @@ export const SEARCH_KEYWORDS: Record<string, string[]> = {
   "/support/guidance": ["guides", "guidance", "library", "how to", "advice"],
   "/support/downloads-and-tools": ["forms", "templates", "downloads", "documents", "SLC forms", "directory", "tools"],
   "/support/support-beyond-us": ["charities", "charity", "mental health", "wellbeing", "other organisations", "signposting", "SSAFA", "Help for Heroes", "transition support"],
+  "/support/civil-service-toolkit": ["civil servant", "civil servants", "civil service", "line manager", "manager", "workplace adjustments", "adjustment passport", "toolkit", "dyspraxia", "dyscalculia", "dysgraphia", "reasonable adjustments", "noise", "open plan"],
   "/support/faq": ["FAQ", "FAQs", "questions", "common questions"],
   "/support/how-you-think-and-learn": ["spiky profile", "learning style", "strengths", "how I think", "self-assessment", "tools"],
   "/insights/can-you-join-army-with-dyslexia-uk": ["Army", "British Army", "join the Army", "soldier", "officer", "Sandhurst"],

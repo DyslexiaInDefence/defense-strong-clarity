@@ -30,6 +30,8 @@ export type DownloadLink =
       ariaLabel?: string;
     };
 
+import { TOOLKIT_PDF_URL } from "./toolkitLink";
+
 const SLC_PAGE = "/currently-serving/standard-learning-credits";
 
 export type DownloadItem = {
@@ -95,6 +97,14 @@ export const DOWNLOAD_ITEMS: DownloadItem[] = [
     title: "Introduction to neurodiversity in the Army",
     description: "A short guide to read yourself or pass to someone else.",
     link: { kind: "file", href: neurodiversityPdf.url, fileType: "PDF", contentType: neurodiversityPdf.content_type },
+  },
+  {
+    group: "read",
+    audience: "serving",
+    title: "Line managers toolkit (Civil Service)",
+    description: "A 46 page toolkit for civil servants and their managers, with everyday situations and how workplace adjustments work. Written for the Civil Service, so JSP 822 applies to military personnel.",
+    link: { kind: "file", href: TOOLKIT_PDF_URL, fileType: "PDF", contentType: "application/pdf", ariaLabel: "Open the line managers toolkit (PDF, opens in a new tab)" },
+    secondaryLink: { label: "Read the summary", to: "/support/civil-service-toolkit" },
   },
 ];
 

@@ -35,6 +35,7 @@ export const GUIDES: Guide[] = [
   { audience: "serving", title: "Neurodiversity in the MOD", to: "/insights/neurodiversity-in-the-mod-uk", description: "How Defence is thinking about neurodiversity across military and civil service roles." },
   { audience: "leaving", title: "JSP 822 and the Equality Act: what changes when you leave", to: "/insights/jsp822-vs-equality-act-dyslexia-military-vs-civilian-uk", description: "Support moves from Defence policy to employment law. Know the difference before you go." },
   { audience: "supporting", title: "Supporting someone in Service", to: "/insights/what-support-is-available-for-dyslexia-in-the-military-uk", description: "An overview of peer networks, education staff and feasible support in Service, which can vary by service, unit and local leadership." },
+  { audience: "supporting", title: "Line managers toolkit: dyslexia, dyspraxia, dyscalculia and dysgraphia", to: "/support/civil-service-toolkit", description: "A practical civil service toolkit for managers and colleagues, with everyday situations, what helps and how adjustments work." },
 ];
 
 const FILTER_VALUES = new Set<string>(GUIDE_FILTERS.map(f => f.value));
