@@ -20,7 +20,7 @@ interface InsightLayoutProps {
  *
  * Renders the Get support header used by the Insights page (page trail
  * Home > Get support > Insights > title, and the Get support tabs with Insights
- * marked), then the H1 and page body. Pages MUST NOT render their own NextSteps block.
+ * marked), then the H1 and page body.
  */
 const InsightLayout = ({ title, eyebrow, progressReassurance, children }: InsightLayoutProps) => (
   <div className="support-staged-page text-foreground">

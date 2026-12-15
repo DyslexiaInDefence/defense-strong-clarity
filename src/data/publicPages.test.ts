@@ -1,9 +1,12 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { PUBLIC_PAGES, pageHead } from "../lib/seo";
 import { PAGE_DATES, getPageDate } from "./pageDates";
 import { PAGE_BREADCRUMBS } from "./pageBreadcrumbs";
+
+const sourceFiles = (directory: string): string[] =>
+  readdirSync(directory, { withFileTypes: true }).flatMap(entry => (entry.isDirectory() ? sourceFiles(join(directory, entry.name)) : [join(directory, entry.name)]));
 
 // Switch-over step 4: the redesigned pages made public, with their route files.
 const PUBLIC_REDESIGN: Record<string, string> = {
@@ -55,7 +58,6 @@ const routes = () => {
   return map;
 };
 const isRedirect = (source: string) => /throw redirect\(/.test(source);
-const nextStepsSkip = () => JSON.parse(read("src/components/Layout.tsx").match(/const NEXT_STEPS_SKIP = new Set<string>\((\[[^\]]*\])\)/)?.[1] ?? "[]") as string[];
 
 describe("Switch-over step 4: redesigned pages are public", () => {
   it("has no noindex tag on any of the 16 pages", () => {
@@ -166,12 +168,17 @@ describe("Switch-over step 4: redesigned pages are public", () => {
     }
   });
 
-  it("shows What to do next only on About us, Lived experiences and Understanding Dyslexia", () => {
-    const skip = nextStepsSkip();
-    for (const path of ["/about", "/lived-experiences", "/insights/understanding-dyslexia"]) expect(skip, path).not.toContain(path);
-    for (const path of PATHS.filter(p => !["/about", "/lived-experiences", "/insights/understanding-dyslexia"].includes(p))) expect(skip, path).toContain(path);
-    // Understanding Dyslexia does not use the insight article layout, so the shared block is not suppressed there.
-    expect(read("src/components/Layout.tsx")).toContain('pathname !== "/insights/understanding-dyslexia"');
+  it("renders no global What to do next block on any page", () => {
+    expect(existsSync("src/components/NextSteps.tsx")).toBe(false);
+    const layout = read("src/components/Layout.tsx");
+    for (const gone of ["NextSteps", "NEXT_STEPS_SKIP", "showNextSteps", "isInsightArticle"]) expect(layout, gone).not.toContain(gone);
+    // Only the inline Quick clarity card (DecisionConfidenceBlock) keeps its own "What to do next" label.
+    for (const path of sourceFiles("src")) {
+      if (/\.test\.tsx?$/.test(path) || path.startsWith("src/pages/_old/")) continue;
+      const text = readFileSync(path, "utf8");
+      expect(/NextSteps|NEXT_STEPS_SKIP/.test(text), path).toBe(false);
+      if (path !== "src/components/DecisionConfidenceBlock.tsx") expect(text.includes("What to do next"), path).toBe(false);
+    }
   });
 });
 
@@ -283,10 +290,8 @@ describe("Switch-over step 5: sitemap, robots and discovery files", () => {
 });
 
 describe("Switch-over step 5: Get involved links go to the Get involved hub", () => {
-  it("points the homepage, What to do next, Our story, Partner and Lived experiences Get involved links at /get-involved", () => {
+  it("points the homepage, Our story, Partner and Lived experiences Get involved links at /get-involved", () => {
     expect(read("src/pages/HomePage.tsx")).toContain('{ heading: "Get involved", text: "Help change how Defence supports dyslexic talent.", to: "/get-involved", id: "homepage-start-involved" }');
-    expect(read("src/components/NextSteps.tsx")).toMatch(/title: "Get involved",[\s\S]*?to: "\/get-involved",/);
-    expect(read("src/components/NextSteps.tsx")).not.toContain('"/join"');
     expect(read("src/pages/about/OurStoryPage.tsx")).toMatch(/<Link to="\/get-involved">\s*<Button[^>]*>\s*Get Involved/);
     expect(read("src/pages/PartnerHubPage.tsx")).toContain('{ title: "Get involved", to: "/get-involved" }');
     expect(read("src/pages/LivedExperiencesHubPage.tsx")).toContain('<Link to="/get-involved">Get involved</Link>');

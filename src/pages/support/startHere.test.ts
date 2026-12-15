@@ -26,7 +26,6 @@ function files(directory: string): string[] {
 // The site-wide step 6 tests also name them; tests are not discovery content.
 const PUBLIC_RECORDS = new Set(["public/sitemap.xml", "public/llms.txt", "src/lib/seo.ts", "src/data/pageDates.ts", "src/data/pageBreadcrumbs.ts", "src/data/siteWording.test.ts", "src/data/siteIntegrity.test.ts", "src/pages/homePromptA.test.ts", "src/pages/promptBHeaders.test.ts", "src/pages/promptCSupportBeyondUs.test.ts", "src/data/searchKeywords.ts", "src/components/SiteSearch.tsx", "src/pages/SearchPage.tsx", "src/lib/search.ts", "src/lib/search.test.ts", "src/data/searchPhrases.ts", "src/data/searchPhrases.test.ts", "src/components/SearchRoutes.tsx"]);
 // Site search: searchKeywords.ts adds synonyms for registered pages and SiteSearch links to the three front-door pages; neither is a discovery file.
-const nextStepsSkip = () => readFileSync("src/components/Layout.tsx", "utf8").match(/const NEXT_STEPS_SKIP = new Set<string>\((\[[^\]]*\])\)/)?.[1] ?? "";
 
 describe("Staged support page boundaries", () => {
   it("excludes Start here from all existing discovery content", () => {
@@ -362,7 +361,7 @@ describe("Staged support page boundaries", () => {
     expect(getPageDate("/insights/understanding-dyslexia")).toBe("2026-11-14");
   });
 
-  it("serves Understanding Dyslexia at /insights/understanding-dyslexia, public, without the banner and with What to do next", () => {
+  it("serves Understanding Dyslexia at /insights/understanding-dyslexia, public and without the banner", () => {
     const route = readFileSync("src/routes/insights/understanding-dyslexia.tsx", "utf8");
     const page = readFileSync("src/pages/support/UnderstandingDyslexiaPage.tsx", "utf8");
     expect(route).toContain('createFileRoute("/insights/understanding-dyslexia")');
@@ -371,7 +370,6 @@ describe("Staged support page boundaries", () => {
     expect(route).toMatch(/head: \(\) => pageHead\("/);
     expect(page).not.toContain("SHOW_WIP_BANNER");
     expect(page).not.toContain("Work in progress");
-    expect(nextStepsSkip()).not.toContain("/insights/understanding-dyslexia");
     for (const text of [route, page]) expect(text).not.toContain("ld+json");
   });
 
@@ -430,7 +428,6 @@ describe("Staged support page boundaries", () => {
     const route = readFileSync("src/routes/insights/index.tsx", "utf8");
     const page = readFileSync("src/pages/support/InsightsLandingPage.tsx", "utf8");
     expect(route).toContain('createFileRoute("/insights/")');
-    expect(nextStepsSkip()).toContain('"/insights"');
     expect(route).not.toContain("noindex");
     expect(route).toMatch(/head: \(\) => pageHead\("/);
     expect(page).not.toContain("SHOW_WIP_BANNER");
@@ -464,7 +461,6 @@ describe("Staged support page boundaries", () => {
     expect(page).not.toContain("Work in progress");
     expect(page).toContain("support-route-serving");
     expect(readFileSync("src/styles.css", "utf8")).toMatch(/--route-serving:\s*#B93030;/);
-    expect(nextStepsSkip()).toContain('"/support/currently-serving"');
     for (const text of [route, page]) expect(text).not.toContain("ld+json");
   });
 
@@ -526,7 +522,6 @@ describe("Staged support page boundaries", () => {
     expect(page).not.toContain("Work in progress");
     expect(page).toContain("support-route-serving");
     expect(page).toContain('activePath="/support/start-here"');
-    expect(nextStepsSkip()).toContain('"/currently-serving/standard-learning-credits"');
     for (const text of [route, page]) {
       expect(text).not.toContain("ld+json");
       expect(text).not.toContain("FAQPage");
@@ -607,7 +602,6 @@ describe("Staged support page boundaries", () => {
     expect(page).not.toMatch(/support-route-(joining|serving|leaving|supporting)/);
     expect(page).not.toContain("SupportTabs");
     expect(page).not.toContain("support-identity-strip");
-    expect(nextStepsSkip()).not.toContain('"/about"');
     for (const text of [route, page]) expect(text).not.toContain("ld+json");
   });
 
@@ -675,7 +669,6 @@ describe("Staged support page boundaries", () => {
     expect(page).not.toMatch(/support-route-(joining|serving|leaving|supporting)/);
     expect(page).not.toContain("SupportTabs");
     expect(page).not.toContain("support-identity-strip");
-    expect(nextStepsSkip()).toContain('"/get-involved"');
     for (const text of [route, page]) expect(text).not.toContain("ld+json");
   });
 
@@ -750,7 +743,6 @@ describe("Staged support page boundaries", () => {
     expect(page).not.toMatch(/support-route-(joining|serving|leaving|supporting)/);
     expect(page).not.toContain("SupportTabs");
     expect(page).not.toContain("support-identity-strip");
-    expect(nextStepsSkip()).toContain('"/partner"');
     for (const text of [route, page]) expect(text).not.toContain("ld+json");
   });
 
@@ -873,7 +865,6 @@ describe("Staged support page boundaries", () => {
     expect(page).not.toContain("support-identity-strip");
     expect(page).not.toContain("<ShareLivedExperienceBanner");
     expect(page).toContain("href={SHARE_MAILTO}");
-    expect(nextStepsSkip()).not.toContain('"/lived-experiences"');
     for (const text of [route, page]) expect(text).not.toContain("ld+json");
   });
 
@@ -965,7 +956,6 @@ describe("Army guide skeleton (hidden)", () => {
     expect(route).toContain('content: "noindex, nofollow"');
     expect(page).toContain("const SHOW_WIP_BANNER = true;");
     expect(page).toContain("Work in progress – this page is not live yet.");
-    expect(nextStepsSkip()).toContain('"/insights/army-guide-preview"');
     for (const text of [route, page]) expect(text).not.toContain("ld+json");
   });
 

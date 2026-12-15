@@ -19,3 +19,4 @@
 
 - Set Cache-Control for worker-rendered pages in `src/lib/cacheHeaders.ts` via `src/server.ts`, and for static files in `public/_headers`, pinned by `src/test/cacheHeaders.test.ts`, so pages always revalidate and only hashed assets are immutable.
 - Site search indexes `PUBLIC_PAGES` in `src/lib/seo.ts` directly, with synonyms only in `src/data/searchKeywords.ts` (keys pinned to registered pages by test) and MiniSearch lazy-loaded on first open; `/search` stays noindex and out of every discovery list, so search never needs its own page list. Phrase intents live only in `src/data/searchPhrases.ts` and misspellings in `SEARCH_MISSPELLINGS`, both pinned to registered pages by test; spelling correction never touches `PROTECTED` short codes, so ranking rules have one home.
+- Pages do not carry a global next steps block; each page links onward in its own content, so Layout renders only the page, then the Last updated line.
