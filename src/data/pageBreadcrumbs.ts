@@ -29,6 +29,7 @@ export const INSIGHT_ARTICLE_TITLES: Readonly<Record<string, string>> = {
 
 export const PAGE_BREADCRUMBS: Readonly<Record<string, readonly Crumb[]>> = {
   "/about": [HOME, { name: "About us" }],
+  "/appg": [HOME, { name: "About Us", path: "/about" }, { name: "All Party Parliamentary Group for Dyslexia" }],
   "/partner": [HOME, { name: "About us", path: "/about" }, { name: "Partner with us" }],
   "/lived-experiences": [HOME, GET_INVOLVED, { name: "Lived experiences" }],
   "/get-involved": [HOME, { name: "Get involved" }],

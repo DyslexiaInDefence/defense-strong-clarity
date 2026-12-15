@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccessibilityRouteImport } from './routes/accessibility'
 import { Route as AchieveRouteImport } from './routes/achieve'
+import { Route as AppgRouteImport } from './routes/appg'
 import { Route as ArmedForcesCovenantRouteImport } from './routes/armed-forces-covenant'
 import { Route as AskRouteImport } from './routes/ask'
 import { Route as CommunityRouteImport } from './routes/community'
@@ -87,6 +88,11 @@ const AccessibilityRoute = AccessibilityRouteImport.update({
 const AchieveRoute = AchieveRouteImport.update({
   id: '/achieve',
   path: '/achieve',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppgRoute = AppgRouteImport.update({
+  id: '/appg',
+  path: '/appg',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ArmedForcesCovenantRoute = ArmedForcesCovenantRouteImport.update({
@@ -425,6 +431,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/accessibility': typeof AccessibilityRoute
   '/achieve': typeof AchieveRoute
+  '/appg': typeof AppgRoute
   '/armed-forces-covenant': typeof ArmedForcesCovenantRoute
   '/ask': typeof AskRoute
   '/community': typeof CommunityRoute
@@ -491,6 +498,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/accessibility': typeof AccessibilityRoute
   '/achieve': typeof AchieveRoute
+  '/appg': typeof AppgRoute
   '/armed-forces-covenant': typeof ArmedForcesCovenantRoute
   '/ask': typeof AskRoute
   '/community': typeof CommunityRoute
@@ -558,6 +566,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/accessibility': typeof AccessibilityRoute
   '/achieve': typeof AchieveRoute
+  '/appg': typeof AppgRoute
   '/armed-forces-covenant': typeof ArmedForcesCovenantRoute
   '/ask': typeof AskRoute
   '/community': typeof CommunityRoute
@@ -626,6 +635,7 @@ export interface FileRouteTypes {
     | '/'
     | '/accessibility'
     | '/achieve'
+    | '/appg'
     | '/armed-forces-covenant'
     | '/ask'
     | '/community'
@@ -692,6 +702,7 @@ export interface FileRouteTypes {
     | '/'
     | '/accessibility'
     | '/achieve'
+    | '/appg'
     | '/armed-forces-covenant'
     | '/ask'
     | '/community'
@@ -758,6 +769,7 @@ export interface FileRouteTypes {
     | '/'
     | '/accessibility'
     | '/achieve'
+    | '/appg'
     | '/armed-forces-covenant'
     | '/ask'
     | '/community'
@@ -825,6 +837,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccessibilityRoute: typeof AccessibilityRoute
   AchieveRoute: typeof AchieveRoute
+  AppgRoute: typeof AppgRoute
   ArmedForcesCovenantRoute: typeof ArmedForcesCovenantRoute
   AskRoute: typeof AskRoute
   CommunityRoute: typeof CommunityRoute
@@ -909,6 +922,13 @@ declare module '@tanstack/react-router' {
       path: '/achieve'
       fullPath: '/achieve'
       preLoaderRoute: typeof AchieveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/appg': {
+      id: '/appg'
+      path: '/appg'
+      fullPath: '/appg'
+      preLoaderRoute: typeof AppgRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/armed-forces-covenant': {
@@ -1345,6 +1365,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccessibilityRoute: AccessibilityRoute,
   AchieveRoute: AchieveRoute,
+  AppgRoute: AppgRoute,
   ArmedForcesCovenantRoute: ArmedForcesCovenantRoute,
   AskRoute: AskRoute,
   CommunityRoute: CommunityRoute,

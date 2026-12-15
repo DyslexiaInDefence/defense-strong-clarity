@@ -65,9 +65,12 @@ const DEC_01_PAGES = ["/get-involved"];
 // The Civil service toolkit page was added on 9 December 2026.
 const DEC_09_PAGES = ["/support/civil-service-toolkit"];
 
+// The All Party Parliamentary Group page was added on 15 December 2026.
+const DEC_15_PAGES = ["/appg"];
+
 describe("Page date rules", () => {
   it("maps every page to its honest content date", () => {
-    expect(Object.keys(PAGE_DATES)).toHaveLength(48);
+    expect(Object.keys(PAGE_DATES)).toHaveLength(49);
     for (const [path, date] of Object.entries(PAGE_DATES)) {
       if (path.startsWith("/governance")) continue;
       if (path === "/contact") continue;
@@ -78,8 +81,10 @@ describe("Page date rules", () => {
       if (NOV_21_PAGES.includes(path)) continue;
       if (DEC_01_PAGES.includes(path)) continue;
       if (DEC_09_PAGES.includes(path)) continue;
+      if (DEC_15_PAGES.includes(path)) continue;
       expect(date, path).toBe("2026-10-24");
     }
+    for (const path of DEC_15_PAGES) expect(PAGE_DATES[path], path).toBe("2026-12-15");
     for (const path of DEC_09_PAGES) expect(PAGE_DATES[path], path).toBe("2026-12-09");
     for (const path of NOV_14_PAGES) expect(PAGE_DATES[path], path).toBe("2026-11-14");
     for (const path of NOV_16_PAGES) expect(PAGE_DATES[path], path).toBe("2026-11-16");

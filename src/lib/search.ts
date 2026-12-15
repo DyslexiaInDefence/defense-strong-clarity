@@ -88,6 +88,7 @@ export function pageType(path: string): string {
     "/contact": "Contact",
     "/join": "Join",
     "/partner": "Partner",
+    "/appg": "About",
     "/accessibility": "Accessibility",
     "/community": "Community",
     "/armed-forces-covenant": "Covenant",

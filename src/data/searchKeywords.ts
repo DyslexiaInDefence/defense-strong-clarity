@@ -40,6 +40,7 @@ export const SEARCH_KEYWORDS: Record<string, string[]> = {
   "/about": ABOUT,
   "/about/our-story": [...ABOUT, "our story", "beginning"],
   "/about/what-we-want-to-achieve": [...ABOUT, "goals", "success"],
+  "/appg": ["appg", "parliament", "parliamentary", "MPs", "peers", "westminster", "policy", "all party group", "british dyslexia association"],
   "/armed-forces-covenant": ["covenant", "Armed Forces Covenant", "pledge"],
   "/governance": GOVERNANCE,
   "/governance/founder": [...GOVERNANCE, "founder", "Symon Smith", "director"],

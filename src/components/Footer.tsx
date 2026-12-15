@@ -19,6 +19,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "FAQ", to: "/support/faq" },
       { label: "Contact Us", to: "/contact" },
       { label: "Governance", to: "/governance" },
+      { label: "All Party Parliamentary Group", to: "/appg" },
       { label: "Armed Forces Covenant", to: "/armed-forces-covenant" },
       { label: "Accessibility", to: "/accessibility" },
     ],

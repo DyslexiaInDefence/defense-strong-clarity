@@ -38,6 +38,12 @@ export const PUBLIC_PAGES: Record<string, PageSEO> = {
     priority: 0.8,
     indexable: true,
   },
+  "/appg": {
+    title: "All Party Parliamentary Group for Dyslexia | Dyslexia in Defence",
+    description: "Dyslexia in Defence is a permanent invited participant in the APPG for Dyslexia, bringing the perspective of dyslexic people across Defence to Parliament.",
+    priority: 0.6,
+    indexable: true,
+  },
   "/support/currently-serving": {
     title: "Serving now (including civil service) | Dyslexia in Defence",
     description: "Dyslexia guidance for regular and reserve personnel and civil servants: the Defence Dyslexia Network, Standard Learning Credits, Service resources and stories.",

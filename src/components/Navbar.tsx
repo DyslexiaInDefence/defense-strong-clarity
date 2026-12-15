@@ -19,6 +19,7 @@ export const NAV_LINKS: NavItem[] = [
       { label: "What We Want to Achieve", to: "/about/what-we-want-to-achieve" },
       { label: "Partner With Us", to: "/partner" },
       { label: "Governance", to: "/governance" },
+      { label: "All Party Parliamentary Group", to: "/appg" },
       { label: "Accessibility", to: "/accessibility" },
       { label: "Contact Us", to: "/contact" },
     ],
