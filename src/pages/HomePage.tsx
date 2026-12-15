@@ -97,9 +97,9 @@ const HomePage = () => {
           <p className="mx-auto max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
             Empowering dyslexic talent across Defence, before and after service.
           </p>
-          <p className="mx-auto mt-6 max-w-2xl rounded-lg border border-brand-gold border-l-4 bg-brand-navy px-5 py-3 text-left text-base leading-relaxed text-brand-navy-foreground sm:px-6">
-            We are a permanent invited participant in the All Party Parliamentary Group for Dyslexia, bringing the perspective of dyslexic people across Defence to Parliament.
-            <Link to="/appg" className="mt-1 flex w-fit min-h-11 items-center rounded-sm font-semibold text-brand-gold underline underline-offset-4 hover:text-brand-navy-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy">Find out about the APPG</Link>
+          <p className="mx-auto mt-6 max-w-2xl rounded-lg border border-brand-gold border-l-4 bg-brand-navy px-5 py-2 text-center text-base leading-relaxed text-brand-navy-foreground sm:px-6">
+            Permanent invited participant in the{" "}
+            <Link to="/appg" className="inline-flex min-h-11 items-center rounded-sm font-semibold text-brand-gold underline underline-offset-4 hover:text-brand-navy-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy">All Party Parliamentary Group</Link>
           </p>
 
           {/* Ribbon wave */}

@@ -13,11 +13,11 @@ describe("Homepage Prompt A", () => {
     for (const gone of ["Join the Network", "About Us", "Get Support", "<Button", "Primary CTAs", "Secondary pathways"]) expect(text, gone).not.toContain(gone);
     // The only link in the hero is the APPG line, between the tagline and the ribbon wave.
     expect(text.match(/<Link\b/g)).toHaveLength(1);
-    const line = "We are a permanent invited participant in the All Party Parliamentary Group for Dyslexia, bringing the perspective of dyslexic people across Defence to Parliament.";
+    const line = "Permanent invited participant in the";
     expect(text.indexOf("before and after service.")).toBeLessThan(text.indexOf(line));
     expect(text.indexOf(line)).toBeLessThan(text.indexOf('<Link to="/appg"'));
     expect(text.indexOf('<Link to="/appg"')).toBeLessThan(text.indexOf("{/* Ribbon wave */}"));
-    expect(text).toMatch(/<Link to="\/appg" className="[^"]*\bmin-h-11\b[^"]*">Find out about the APPG<\/Link>/);
+    expect(text).toMatch(/<Link to="\/appg" className="[^"]*\bmin-h-11\b[^"]*">All Party Parliamentary Group<\/Link>/);
   });
 
   it("removes the Still serving block from the one in ten band", () => {
