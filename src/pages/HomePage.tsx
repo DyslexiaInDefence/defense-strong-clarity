@@ -97,9 +97,12 @@ const HomePage = () => {
           <p className="mx-auto max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
             Empowering dyslexic talent across Defence, before and after service.
           </p>
-          <p className="mx-auto mt-6 max-w-2xl rounded-lg border border-brand-gold border-l-4 bg-brand-navy px-5 py-2 text-center text-base leading-relaxed text-brand-navy-foreground sm:px-6">
-            Permanent invited participant in the{" "}
-            <Link to="/appg" className="inline-flex min-h-11 items-center rounded-sm font-semibold text-brand-gold underline underline-offset-4 hover:text-brand-navy-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy">All Party Parliamentary Group</Link>
+          <p className="mx-auto mt-6 inline-flex max-w-full items-center gap-3 rounded-full border border-brand-navy/15 bg-brand-navy/5 px-4 py-1 text-center text-sm font-normal leading-relaxed text-foreground sm:px-5 sm:text-base dark:border-border dark:bg-card">
+            <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-brand-gold" />
+            <span className="min-w-0">
+              Permanent invited participant in the{" "}
+              <Link to="/appg" className="inline-flex min-h-11 items-center rounded-sm font-semibold text-brand-navy underline underline-offset-4 hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:text-brand-gold dark:hover:text-foreground dark:focus-visible:ring-brand-gold">All Party Parliamentary Group</Link>
+            </span>
           </p>
 
           {/* Ribbon wave */}
