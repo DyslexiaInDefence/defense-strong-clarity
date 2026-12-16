@@ -91,20 +91,16 @@ const HomePage = () => {
           <h1 className="mb-4 text-4xl font-extrabold leading-tight tracking-tight text-foreground md:text-5xl lg:text-6xl">
             Dyslexia in Defence — Empowering Dyslexic Talent
           </h1>
+          <p className="mx-auto mb-6 w-fit max-w-full rounded-xl border border-brand-gold border-l-4 bg-brand-navy px-6 py-3 text-center text-lg font-semibold leading-relaxed text-brand-navy-foreground md:text-xl">
+            Member of the{" "}
+            <Link to="/appg" className="inline-flex min-h-11 max-w-full items-center rounded-sm font-bold text-brand-gold underline underline-offset-4 hover:text-brand-navy-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy">All Party Parliamentary Group for Dyslexia</Link>
+          </p>
           <p className="mx-auto mb-3 max-w-2xl text-sm font-semibold uppercase tracking-wider text-primary">
             For serving personnel, veterans, civil service, and industry
           </p>
           <p className="mx-auto max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
             Empowering dyslexic talent across Defence, before and after service.
           </p>
-          <p className="mx-auto mt-6 inline-flex max-w-full items-center gap-3 rounded-full border border-brand-navy/15 bg-brand-navy/5 px-4 py-1 text-center text-sm font-normal leading-relaxed text-foreground sm:px-5 sm:text-base dark:border-border dark:bg-card">
-            <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-brand-gold" />
-            <span className="min-w-0">
-              Permanent invited participant in the{" "}
-              <Link to="/appg" className="inline-flex min-h-11 items-center rounded-sm font-semibold text-brand-navy underline underline-offset-4 hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:text-brand-gold dark:hover:text-foreground dark:focus-visible:ring-brand-gold">All Party Parliamentary Group</Link>
-            </span>
-          </p>
-
           {/* Ribbon wave */}
           <div className="mt-16 flex justify-center" aria-hidden="true">
             <svg width="320" height="40" viewBox="0 0 320 40" fill="none" className="w-full max-w-md opacity-60">

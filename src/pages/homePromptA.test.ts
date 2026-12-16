@@ -11,13 +11,15 @@ describe("Homepage Prompt A", () => {
     const text = hero();
     expect(text).toContain("Empowering dyslexic talent across Defence, before and after service.");
     for (const gone of ["Join the Network", "About Us", "Get Support", "<Button", "Primary CTAs", "Secondary pathways"]) expect(text, gone).not.toContain(gone);
-    // The only link in the hero is the APPG line, between the tagline and the ribbon wave.
+    // The only link in the hero is the APPG banner, after the H1 and before the audience line.
     expect(text.match(/<Link\b/g)).toHaveLength(1);
-    const line = "Permanent invited participant in the";
-    expect(text.indexOf("before and after service.")).toBeLessThan(text.indexOf(line));
+    const line = "Member of the";
+    expect(text).toContain(line);
+    expect(text.indexOf("</h1>")).toBeLessThan(text.indexOf(line));
     expect(text.indexOf(line)).toBeLessThan(text.indexOf('<Link to="/appg"'));
-    expect(text.indexOf('<Link to="/appg"')).toBeLessThan(text.indexOf("{/* Ribbon wave */}"));
-    expect(text).toMatch(/<Link to="\/appg" className="[^"]*\bmin-h-11\b[^"]*">All Party Parliamentary Group<\/Link>/);
+    expect(text.indexOf('</Link>')).toBeLessThan(text.indexOf("For serving personnel, veterans, civil service, and industry"));
+    expect(text.slice(text.indexOf("before and after service."), text.indexOf("{/* Ribbon wave */}"))).not.toContain("<Link");
+    expect(text).toMatch(/<Link to="\/appg" className="[^"]*\bmin-h-11\b[^"]*">All Party Parliamentary Group for Dyslexia<\/Link>/);
   });
 
   it("removes the Still serving block from the one in ten band", () => {
