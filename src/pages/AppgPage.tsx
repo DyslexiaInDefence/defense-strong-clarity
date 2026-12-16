@@ -47,7 +47,7 @@ export default function AppgPage() {
           <h1 className="mb-4 text-3xl font-bold sm:text-4xl">All Party Parliamentary Group for Dyslexia</h1>
           <div aria-hidden="true" className="mb-5 h-1 w-24 rounded-full" style={{ backgroundImage: ribbon }} />
           <p className="max-w-3xl text-lg leading-relaxed">
-            Dyslexia in Defence is a permanent invited participant in the APPG for Dyslexia, and receives an invitation to every meeting.
+            Dyslexia in Defence is a permanent invited participant in the APPG for Dyslexia.
           </p>
         </header>
 

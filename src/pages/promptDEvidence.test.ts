@@ -4,8 +4,6 @@ import { PUBLIC_PAGES, pageHead } from "../lib/seo";
 import { PAGE_BREADCRUMBS } from "../data/pageBreadcrumbs";
 import { PAGE_DATES, getPageDate } from "../data/pageDates";
 import { doingWellFigures } from "../components/evidence/DoingWellSection";
-import { WHY_HERE_SOURCES } from "../components/whyhere/WhyWeAreHereSection";
-import { policyPdf } from "../components/whyhere/figures";
 import { KEY_TAKEAWAYS } from "./support/InsightsLandingPage";
 
 const read = (path: string) => readFileSync(path, "utf8");
@@ -85,7 +83,7 @@ describe("The homepage carries the Why we are here argument (Prompt E)", () => {
     expect(PAGE_DATES).not.toHaveProperty("/");
   });
 
-  it("uses h2 for the section and h3 for the levels, closing line and sources", () => {
+  it("uses h2 for the section and h3 for the levels and closing line", () => {
     const text = section();
     expect(text).toContain('<h2 id="why-we-are-here-heading"');
     expect(text).toContain(">Why we are here</h2>");
@@ -93,7 +91,6 @@ describe("The homepage carries the Why we are here argument (Prompt E)", () => {
     expect(text).toContain("How Defence ended up with a higher share of dyslexic people than most workplaces, and a weaker legal safety net around them.");
     expect(text.match(/headingLevel=\{3\}/g)).toHaveLength(3);
     expect(text).toContain(">That gap is why Dyslexia in Defence exists.</h3>");
-    expect(text).toContain(">Sources</h3>");
     expect(read("src/components/whyhere/LevelCard.tsx")).toContain('headingLevel = 2');
   });
 
@@ -114,7 +111,7 @@ describe("The homepage carries the Why we are here argument (Prompt E)", () => {
     }
   });
 
-  it("links Level 3 to the full evidence as the old page did, and ends with the closing line and sources, no buttons", () => {
+  it("links Level 3 to the full evidence as the old page did, and ends with the closing line, no buttons", () => {
     const text = section();
     const level3 = 'below={<Link className="inline-flex min-h-11 items-center text-primary underline underline-offset-4" to="/evidence">See the full evidence</Link>}';
     expect(text).toContain(level3);
@@ -123,7 +120,6 @@ describe("The homepage carries the Why we are here argument (Prompt E)", () => {
     for (const gone of ["Understanding dyslexia", "Get involved", '"/insights/understanding-dyslexia"', '"/get-involved"', '"/about/what-we-do"', '"/join"', '"/why-it-matters"']) expect(text, gone).not.toContain(gone);
     const internal = [...text.matchAll(/ to="([^"]+)"/g)].map(m => m[1]);
     expect(internal).toEqual(["/insights/jsp822-vs-equality-act-dyslexia-military-vs-civilian-uk", "/evidence"]);
-    expect(text.indexOf(">Sources</h3>")).toBeGreaterThan(text.indexOf(">That gap is why Dyslexia in Defence exists.</h3>"));
   });
 
   it("matches the homepage band style rather than the Evidence banner", () => {
@@ -132,15 +128,8 @@ describe("The homepage carries the Why we are here argument (Prompt E)", () => {
     for (const gone of ["DotField", "JumpNavigation", "bg-brand-navy", "evidence-hero"]) expect(text, gone).not.toContain(gone);
   });
 
-  it("lists the old page's four sources with the same links, opening in a new tab", () => {
-    expect(WHY_HERE_SOURCES).toEqual([
-      { label: "NHS: Dyslexia", url: "https://www.nhs.uk/conditions/dyslexia/" },
-      { label: "British Dyslexia Association: Contact Magazine, September 2024", url: undefined },
-      { label: "JSP 822 Volume 7: Specific Learning Differences (PDF)", url: policyPdf },
-      { label: "Equality Act 2010", url: "https://www.legislation.gov.uk/ukpga/2010/15/contents" },
-    ]);
-    expect(section()).toContain('target="_blank" rel="noopener noreferrer"');
-    expect(section()).toContain("(opens in a new tab)");
+  it("has no Sources heading in the homepage section", () => {
+    expect(section()).not.toMatch(/<h[1-6]\b[^>]*>\s*Sources\s*<\/h[1-6]>/);
   });
 
   it("agrees with the 82% and 25% figures already on the Evidence page", () => {

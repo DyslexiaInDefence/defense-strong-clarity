@@ -3,19 +3,11 @@ import Reveal from "@/components/evidence/Reveal";
 import LevelCard, { LevelConnector } from "@/components/whyhere/LevelCard";
 import WorkforceGraphic from "@/components/whyhere/WorkforceGraphic";
 import { RulesGraphic, GapGraphic } from "@/components/whyhere/SupportGraphics";
-import { policyPdf } from "@/components/whyhere/figures";
 import "@/components/evidence/evidence.css";
 import "@/components/whyhere/whyhere.css";
 
 // The "Why we are here" argument from the retired standalone page, shown on the homepage.
 // The three level cards keep the old page's wording word for word.
-export const WHY_HERE_SOURCES = [
-  { label: "NHS: Dyslexia", url: "https://www.nhs.uk/conditions/dyslexia/" },
-  { label: "British Dyslexia Association: Contact Magazine, September 2024", url: undefined },
-  { label: "JSP 822 Volume 7: Specific Learning Differences (PDF)", url: policyPdf },
-  { label: "Equality Act 2010", url: "https://www.legislation.gov.uk/ukpga/2010/15/contents" },
-];
-
 export default function WhyWeAreHereSection() {
   return (
     <section id="why-we-are-here" aria-labelledby="why-we-are-here-heading" className="whyhere-page border-t border-border bg-muted py-14 md:py-16">
@@ -44,20 +36,6 @@ export default function WhyWeAreHereSection() {
         <Reveal>
           <div className="mt-12 rounded-lg bg-secondary px-6 py-10 text-center">
             <h3 id="why-we-are-here-closing" className="mx-auto max-w-3xl text-2xl font-bold leading-tight text-foreground md:text-3xl">That gap is why Dyslexia in Defence exists.</h3>
-          </div>
-        </Reveal>
-        <Reveal>
-          <div className="mt-10">
-            <h3 id="why-we-are-here-sources" className="mb-4 text-xl font-semibold text-muted-foreground">Sources</h3>
-            <ul className="space-y-2 text-base leading-relaxed text-muted-foreground">
-              {WHY_HERE_SOURCES.map(source => (
-                <li key={source.label}>
-                  {source.url ? (
-                    <a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">{source.label}<span className="sr-only"> (opens in a new tab)</span></a>
-                  ) : source.label}
-                </li>
-              ))}
-            </ul>
           </div>
         </Reveal>
       </div>
