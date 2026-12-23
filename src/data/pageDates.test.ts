@@ -70,7 +70,7 @@ const DEC_15_PAGES = ["/appg"];
 
 describe("Page date rules", () => {
   it("maps every page to its honest content date", () => {
-    expect(Object.keys(PAGE_DATES)).toHaveLength(49);
+    expect(Object.keys(PAGE_DATES)).toHaveLength(50);
     for (const [path, date] of Object.entries(PAGE_DATES)) {
       if (path.startsWith("/governance")) continue;
       if (path === "/contact") continue;
@@ -94,7 +94,8 @@ describe("Page date rules", () => {
     expect(PAGE_DATES["/governance"]).toBe("2026-08-08");
     expect(PAGE_DATES["/governance/founder"]).toBe("2026-08-08");
     expect(PAGE_DATES["/governance/sponsorship"]).toBe("2026-03-01");
-    expect(PAGE_DATES["/governance/transparency"]).toBe("2026-03-01");
+    expect(PAGE_DATES["/governance/transparency"]).toBe("2026-12-23");
+    expect(PAGE_DATES["/governance/where-the-money-goes"]).toBe("2026-12-23");
     expect(PAGE_DATES["/governance/code-of-conduct"]).toBe("2026-03-01");
     expect(PAGE_DATES["/governance/safeguarding"]).toBe("2026-11-02");
     expect(PAGE_DATES["/governance/privacy"]).toBe("2026-11-27");

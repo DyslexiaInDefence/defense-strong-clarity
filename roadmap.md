@@ -64,3 +64,6 @@
 - [x] Build hidden `/support/understanding-dyslexia-preview` (copy of the live Why It Matters body) with tests; repoint Supporting someone card 1; update recruitment screening wording on hidden pages only.
 - [x] Add Sue Thain's quote to the hidden SLC preview's Army section, with a test.
 - [x] Build hidden `/insights/army-guide-preview` skeleton (headings only) with tests; live redirect to Kirk Davis's story unchanged. Content still to be written before Publish 2.
+
+- [x] Add the money page, its governance navigation and discovery entries; update only the requested transparency content and both dates.
+- [x] Verify money and transparency at desktop and 375px, run the existing tests and leave unpublished.

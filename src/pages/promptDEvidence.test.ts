@@ -190,7 +190,7 @@ describe("Sitemap conflict and count", () => {
     expect(PAGE_DATES["/community"]).toBe("2026-11-16");
   });
 
-  it("still lists 48 addresses", () => {
-    expect(sitemap().match(/<url>/g)).toHaveLength(48);
+  it("lists 49 addresses including the money page", () => {
+    expect(sitemap().match(/<url>/g)).toHaveLength(49);
   });
 });

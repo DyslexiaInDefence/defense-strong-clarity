@@ -42,6 +42,7 @@ import { Route as GovernancePrivacyRouteImport } from './routes/governance/priva
 import { Route as GovernanceSafeguardingRouteImport } from './routes/governance/safeguarding'
 import { Route as GovernanceSponsorshipRouteImport } from './routes/governance/sponsorship'
 import { Route as GovernanceTransparencyRouteImport } from './routes/governance/transparency'
+import { Route as GovernanceWhereTheMoneyGoesRouteImport } from './routes/governance/where-the-money-goes'
 import { Route as InsightsIndexRouteImport } from './routes/insights/index'
 import { Route as InsightsArmyGuidePreviewRouteImport } from './routes/insights/army-guide-preview'
 import { Route as InsightsCanYouJoinArmyWithDyslexiaUkRouteImport } from './routes/insights/can-you-join-army-with-dyslexia-uk'
@@ -243,6 +244,12 @@ const GovernanceTransparencyRoute = GovernanceTransparencyRouteImport.update({
   path: '/governance/transparency',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GovernanceWhereTheMoneyGoesRoute =
+  GovernanceWhereTheMoneyGoesRouteImport.update({
+    id: '/governance/where-the-money-goes',
+    path: '/governance/where-the-money-goes',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const InsightsIndexRoute = InsightsIndexRouteImport.update({
   id: '/insights/',
   path: '/insights/',
@@ -458,6 +465,7 @@ export interface FileRoutesByFullPath {
   '/governance/safeguarding': typeof GovernanceSafeguardingRoute
   '/governance/sponsorship': typeof GovernanceSponsorshipRoute
   '/governance/transparency': typeof GovernanceTransparencyRoute
+  '/governance/where-the-money-goes': typeof GovernanceWhereTheMoneyGoesRoute
   '/insights/army-guide-preview': typeof InsightsArmyGuidePreviewRoute
   '/insights/can-you-join-army-with-dyslexia-uk': typeof InsightsCanYouJoinArmyWithDyslexiaUkRoute
   '/insights/can-you-join-navy-with-dyslexia-uk': typeof InsightsCanYouJoinNavyWithDyslexiaUkRoute
@@ -525,6 +533,7 @@ export interface FileRoutesByTo {
   '/governance/safeguarding': typeof GovernanceSafeguardingRoute
   '/governance/sponsorship': typeof GovernanceSponsorshipRoute
   '/governance/transparency': typeof GovernanceTransparencyRoute
+  '/governance/where-the-money-goes': typeof GovernanceWhereTheMoneyGoesRoute
   '/insights/army-guide-preview': typeof InsightsArmyGuidePreviewRoute
   '/insights/can-you-join-army-with-dyslexia-uk': typeof InsightsCanYouJoinArmyWithDyslexiaUkRoute
   '/insights/can-you-join-navy-with-dyslexia-uk': typeof InsightsCanYouJoinNavyWithDyslexiaUkRoute
@@ -593,6 +602,7 @@ export interface FileRoutesById {
   '/governance/safeguarding': typeof GovernanceSafeguardingRoute
   '/governance/sponsorship': typeof GovernanceSponsorshipRoute
   '/governance/transparency': typeof GovernanceTransparencyRoute
+  '/governance/where-the-money-goes': typeof GovernanceWhereTheMoneyGoesRoute
   '/insights/army-guide-preview': typeof InsightsArmyGuidePreviewRoute
   '/insights/can-you-join-army-with-dyslexia-uk': typeof InsightsCanYouJoinArmyWithDyslexiaUkRoute
   '/insights/can-you-join-navy-with-dyslexia-uk': typeof InsightsCanYouJoinNavyWithDyslexiaUkRoute
@@ -662,6 +672,7 @@ export interface FileRouteTypes {
     | '/governance/safeguarding'
     | '/governance/sponsorship'
     | '/governance/transparency'
+    | '/governance/where-the-money-goes'
     | '/insights/army-guide-preview'
     | '/insights/can-you-join-army-with-dyslexia-uk'
     | '/insights/can-you-join-navy-with-dyslexia-uk'
@@ -729,6 +740,7 @@ export interface FileRouteTypes {
     | '/governance/safeguarding'
     | '/governance/sponsorship'
     | '/governance/transparency'
+    | '/governance/where-the-money-goes'
     | '/insights/army-guide-preview'
     | '/insights/can-you-join-army-with-dyslexia-uk'
     | '/insights/can-you-join-navy-with-dyslexia-uk'
@@ -796,6 +808,7 @@ export interface FileRouteTypes {
     | '/governance/safeguarding'
     | '/governance/sponsorship'
     | '/governance/transparency'
+    | '/governance/where-the-money-goes'
     | '/insights/army-guide-preview'
     | '/insights/can-you-join-army-with-dyslexia-uk'
     | '/insights/can-you-join-navy-with-dyslexia-uk'
@@ -864,6 +877,7 @@ export interface RootRouteChildren {
   GovernanceSafeguardingRoute: typeof GovernanceSafeguardingRoute
   GovernanceSponsorshipRoute: typeof GovernanceSponsorshipRoute
   GovernanceTransparencyRoute: typeof GovernanceTransparencyRoute
+  GovernanceWhereTheMoneyGoesRoute: typeof GovernanceWhereTheMoneyGoesRoute
   InsightsArmyGuidePreviewRoute: typeof InsightsArmyGuidePreviewRoute
   InsightsCanYouJoinArmyWithDyslexiaUkRoute: typeof InsightsCanYouJoinArmyWithDyslexiaUkRoute
   InsightsCanYouJoinNavyWithDyslexiaUkRoute: typeof InsightsCanYouJoinNavyWithDyslexiaUkRoute
@@ -1134,6 +1148,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GovernanceTransparencyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/governance/where-the-money-goes': {
+      id: '/governance/where-the-money-goes'
+      path: '/governance/where-the-money-goes'
+      fullPath: '/governance/where-the-money-goes'
+      preLoaderRoute: typeof GovernanceWhereTheMoneyGoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/insights/': {
       id: '/insights/'
       path: '/insights'
@@ -1394,6 +1415,7 @@ const rootRouteChildren: RootRouteChildren = {
   GovernanceSafeguardingRoute: GovernanceSafeguardingRoute,
   GovernanceSponsorshipRoute: GovernanceSponsorshipRoute,
   GovernanceTransparencyRoute: GovernanceTransparencyRoute,
+  GovernanceWhereTheMoneyGoesRoute: GovernanceWhereTheMoneyGoesRoute,
   InsightsArmyGuidePreviewRoute: InsightsArmyGuidePreviewRoute,
   InsightsCanYouJoinArmyWithDyslexiaUkRoute:
     InsightsCanYouJoinArmyWithDyslexiaUkRoute,

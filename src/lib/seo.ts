@@ -182,6 +182,12 @@ export const PUBLIC_PAGES: Record<string, PageSEO> = {
     priority: 0.6,
     indexable: true,
   },
+  "/governance/where-the-money-goes": {
+    title: "Where the money goes | Dyslexia in Defence",
+    description: "How Dyslexia in Defence funds its work, covers card fees and uses every pound, with no cut or commission from the people we support.",
+    priority: 0.6,
+    indexable: true,
+  },
   "/governance/code-of-conduct": {
     title: "Code of Conduct | Dyslexia in Defence Governance",
     description: "Behavioural expectations for the Dyslexia in Defence community, covering respect, harassment, operational security, moderation and appeals.",

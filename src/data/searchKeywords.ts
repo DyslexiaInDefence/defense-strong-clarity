@@ -46,6 +46,7 @@ export const SEARCH_KEYWORDS: Record<string, string[]> = {
   "/governance/founder": [...GOVERNANCE, "founder", "Symon Smith", "director"],
   "/governance/sponsorship": [...GOVERNANCE, "sponsorship principles", "sponsor", "funding"],
   "/governance/transparency": GOVERNANCE,
+  "/governance/where-the-money-goes": [...GOVERNANCE, "money", "funding", "finances", "fees", "pay", "commission", "sponsorship", "grants", "donations", "where does the money go"],
   "/governance/code-of-conduct": [...GOVERNANCE, "code of conduct", "rules", "behaviour"],
   "/governance/safeguarding": [...GOVERNANCE, "safeguarding", "safety", "concern", "report"],
   "/governance/privacy": ["privacy", "privacy notice", "GDPR", "data protection", "cookies", "personal data"],

@@ -13,6 +13,9 @@ interface PolicyLayoutProps {
   summary: string;
   sections: Section[];
   children: React.ReactNode;
+  showRibbon?: boolean;
+  summaryAccent?: boolean;
+  showEnquiries?: boolean;
 }
 
 const governancePages = [
@@ -23,6 +26,7 @@ const governancePages = [
   { label: "Privacy Notice", to: "/governance/privacy" },
   { label: "Sponsorship Principles", to: "/governance/sponsorship" },
   { label: "Transparency Commitment", to: "/governance/transparency" },
+  { label: "Where the money goes", to: "/governance/where-the-money-goes" },
 ];
 
 export const Callout = ({ children, variant = "info" }: { children: React.ReactNode; variant?: "info" | "warning" | "important" }) => {
@@ -38,7 +42,7 @@ export const Callout = ({ children, variant = "info" }: { children: React.ReactN
   );
 };
 
-const PolicyLayout = ({ title, summary, sections, children }: PolicyLayoutProps) => {
+const PolicyLayout = ({ title, summary, sections, children, showRibbon = true, summaryAccent = true, showEnquiries = true }: PolicyLayoutProps) => {
   const [activeSection, setActiveSection] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -73,14 +77,14 @@ const PolicyLayout = ({ title, summary, sections, children }: PolicyLayoutProps)
   return (
     <div className="min-h-screen bg-background">
       {/* Top ribbon */}
-      <div
+      {showRibbon && <div
         className="w-full h-1"
         style={{
           backgroundImage:
             "linear-gradient(90deg, hsl(var(--ribbon-yellow)), hsl(var(--ribbon-blue)), hsl(var(--ribbon-red)), hsl(var(--ribbon-green)), hsl(var(--ribbon-yellow)))",
           backgroundSize: "300% 100%",
         }}
-      />
+      />}
 
       {/* Back nav */}
       <div className="border-b border-border bg-background/80 backdrop-blur-xs sticky top-0 z-40">
@@ -163,7 +167,7 @@ const PolicyLayout = ({ title, summary, sections, children }: PolicyLayoutProps)
           <main className="min-w-0 flex-1 max-w-3xl">
           <header className="mb-10">
             <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{title}</h1>
-            <p className="text-lg text-muted-foreground leading-relaxed border-l-4 border-primary pl-4">
+            <p className={`text-lg text-muted-foreground leading-relaxed${summaryAccent ? " border-l-4 border-primary pl-4" : ""}`}>
               {summary}
             </p>
           </header>
@@ -171,7 +175,7 @@ const PolicyLayout = ({ title, summary, sections, children }: PolicyLayoutProps)
             <div className="prose-policy space-y-10">{children}</div>
 
             {/* Contact for governance enquiries */}
-            <div className="mt-16 pt-8 border-t border-border">
+            {showEnquiries && <div className="mt-16 pt-8 border-t border-border">
               <h2 className="text-xl font-bold text-foreground mb-3">Governance Enquiries</h2>
               <p className="text-muted-foreground mb-3">
                 For questions about governance, policies, or any matter raised on this page, please contact:
@@ -182,7 +186,7 @@ const PolicyLayout = ({ title, summary, sections, children }: PolicyLayoutProps)
               >
                 contact@dyslexiaindefence.com
               </a>
-            </div>
+            </div>}
           </main>
         </div>
       </div>

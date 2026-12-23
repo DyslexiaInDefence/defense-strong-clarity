@@ -7,6 +7,7 @@ const LOGO_EXCLUDED_ROUTES = new Set([
   "/governance/founder",
   "/governance/sponsorship",
   "/governance/transparency",
+  "/governance/where-the-money-goes",
   "/support/currently-serving",
   "/currently-serving/standard-learning-credits",
   "/currently-serving/army-education-centres",

@@ -1,8 +1,8 @@
 import PolicyLayout, { Callout } from "@/components/PolicyLayout";
+import { Link } from "@/lib/router-compat";
 
 const sections = [
   { id: "legal-status", title: "Legal Status" },
-  { id: "financial", title: "Financial Transparency" },
   { id: "governance-evolution", title: "Governance Evolution" },
   { id: "reporting", title: "Public Reporting" },
   { id: "ethics", title: "Ethical Operating Principles" },
@@ -22,25 +22,12 @@ const TransparencyPage = () => (
       </p>
     </section>
 
-    <section id="financial">
-      <h2 className="text-2xl font-bold text-foreground mb-4">Financial Transparency</h2>
-      <p className="text-muted-foreground mb-3">
-        The initiative is currently self funded by the founder. There is no external revenue, sponsorship, or grant funding at this time.
-      </p>
-      <p className="text-muted-foreground mb-3">
-        Should this change, the initiative commits to:
-      </p>
-      <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-        <li>Publicly disclosing the source of all funding</li>
-        <li>Providing a summary of how funds are used</li>
-        <li>Ensuring financial reporting is proportionate to the scale of funding received</li>
-        <li>Maintaining clear separation between personal and initiative finances</li>
-        <li>Declining any funding that compromises independence</li>
-      </ul>
-      <Callout>
-        Financial transparency is not just about disclosure — it is about ensuring that every financial decision serves the community's interests above all else.
-      </Callout>
-    </section>
+    <p className="text-muted-foreground">
+      Our finances have their own page:{" "}
+      <Link to="/governance/where-the-money-goes" className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+        Where the money goes
+      </Link>
+    </p>
 
     <section id="governance-evolution">
       <h2 className="text-2xl font-bold text-foreground mb-4">Governance Evolution</h2>
@@ -68,7 +55,6 @@ const TransparencyPage = () => (
         <li>An annual summary of activities and achievements</li>
         <li>Updates on governance developments</li>
         <li>A summary of community growth and engagement</li>
-        <li>Disclosure of any sponsorship or funding received</li>
         <li>Updates to policies and the reasons for changes</li>
       </ul>
       <p className="text-muted-foreground mt-3">
