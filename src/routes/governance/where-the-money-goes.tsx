@@ -3,7 +3,7 @@ import PolicyLayout from "@/components/PolicyLayout";
 import { pageHead } from "@/lib/seo";
 
 const sections = [
-  { id: "no-cut", title: "We never take money from the people we support." },
+  { id: "no-cut", title: "Our funding is by sponsorship and grants, not by those who we support." },
   { id: "who-pays", title: "Who pays for the work" },
   { id: "spending-order", title: "Where any money goes, in this order" },
   { id: "open-books", title: "Open books" },
@@ -18,15 +18,15 @@ function WhereTheMoneyGoes() {
   return (
     <PolicyLayout
       title="Where the money goes"
-      summary="Trust comes first here. So we're open about every pound."
+      summary=""
       sections={sections}
       showRibbon={false}
       summaryAccent={false}
       showEnquiries={false}
     >
       <section id="no-cut" className="rounded-xl border border-border border-l-8 border-l-ribbon-red bg-ribbon-red/5 p-6 sm:p-8">
-        <h2 className="mb-4 text-2xl font-bold leading-snug text-foreground sm:text-3xl">We never take money from the people we support.</h2>
-        <p className="text-lg leading-relaxed text-foreground">If you pay £100 through us, £100 goes to what you're paying for. No cut. No commission. We cover the card fees.</p>
+        <h2 className="mb-4 text-2xl font-bold leading-snug text-foreground sm:text-3xl">Our funding is by sponsorship and grants, not by those who we support.</h2>
+        <p className="text-lg leading-relaxed text-foreground">We are sustained by sponsorship and grants to keep the network going. We don't take any cut from money provided by those we support.</p>
       </section>
 
       <section id="who-pays" className="rounded-xl border border-border bg-card p-6">

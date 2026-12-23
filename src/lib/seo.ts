@@ -184,7 +184,7 @@ export const PUBLIC_PAGES: Record<string, PageSEO> = {
   },
   "/governance/where-the-money-goes": {
     title: "Where the money goes | Dyslexia in Defence",
-    description: "How Dyslexia in Defence funds its work, covers card fees and uses every pound, with no cut or commission from the people we support.",
+    description: "Sponsorship and grants sustain Dyslexia in Defence and keep the network going. We take no cut from money provided by the people we support.",
     priority: 0.6,
     indexable: true,
   },

@@ -166,10 +166,10 @@ const PolicyLayout = ({ title, summary, sections, children, showRibbon = true, s
           {/* Main content */}
           <main className="min-w-0 flex-1 max-w-3xl">
           <header className="mb-10">
-            <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{title}</h1>
-            <p className={`text-lg text-muted-foreground leading-relaxed${summaryAccent ? " border-l-4 border-primary pl-4" : ""}`}>
+            <h1 className={`text-3xl md:text-4xl font-bold text-foreground${summary ? " mb-4" : ""}`}>{title}</h1>
+            {summary && <p className={`text-lg text-muted-foreground leading-relaxed${summaryAccent ? " border-l-4 border-primary pl-4" : ""}`}>
               {summary}
-            </p>
+            </p>}
           </header>
 
             <div className="prose-policy space-y-10">{children}</div>
